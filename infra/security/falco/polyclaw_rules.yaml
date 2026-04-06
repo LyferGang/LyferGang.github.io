@@ -1,0 +1,20 @@
+- rule: Polyclaw Docker Socket Mount
+  desc: Detect containers mounting docker socket
+  condition: container and (evt.type = mount or evt.type = bind_mount) and proc.name = "dockerd" and evt.args contains "/var/run/docker.sock"
+  output: "Container mounting docker.sock (user=%user.name command=%proc.cmdline)"
+  priority: CRITICAL
+  tags: [polyclaw, docker]
+
+- rule: Polyclaw Host Network Usage
+  desc: Detect containers created with host network mode
+  condition: container and evt.type=create and container.network_mode = "host"
+  output: "Container created with host network (user=%user.name image=%container.image name=%container.name)"
+  priority: CRITICAL
+  tags: [polyclaw, network]
+
+- rule: Polyclaw Exec To Running Container
+  desc: Detect exec into running polyclaw container
+  condition: container and proc.name in ( "docker", "crictl", "containerd" ) and proc.args contains "exec" and container.name contains "polyclaw"
+  output: "Interactive exec into polyclaw container (user=%user.name cmd=%proc.cmdline)"
+  priority: WARNING
+  tags: [polyclaw, access]

@@ -1,0 +1,98 @@
+{
+  "printer": {
+    "name": "BOTWAVE",
+    "ip": "192.168.0.251",
+    "serial": "0300CA5C2704372",
+    "access_code": "7cf74320",
+    "port": 8883,
+    "nozzle": 0.4
+  },
+  "merch_dir": "/home/gringo/Desktop/botwave-merch/stl",
+  "collections": {
+    "merch": {
+      "base_dir": "/home/gringo/Desktop/botwave-merch",
+      "stl_dir": "/home/gringo/Desktop/botwave-merch/stl",
+      "3mf_dir": "/home/gringo/Desktop/botwave-merch/3mf",
+      "color_batches": {
+        "black": [
+          "botwave_logo_raised",
+          "botwave_logo_engraved",
+          "botwave_logo_depressed",
+          "botwave_paper_holder_raised",
+          "botwave_pen_organizer_depressed",
+          "botwave_card_holder_engraved",
+          "botwave_usb_case_depressed",
+          "botwave_antenna_clip_raised",
+          "botwave_cable_sleeve_depressed",
+          "botwave_esd_holder_raised",
+          "botwave_lighter_keychain_engraved",
+          "botwave_compartment_keychain_engraved"
+        ],
+        "grey": [
+          "botwave_clip_dispenser_engraved",
+          "botwave_sd_holder_engraved",
+          "botwave_mini_bot_raised"
+        ],
+        "ocean": [
+          "botwave_note_stand_raised",
+          "botwave_coaster_depressed",
+          "botwave_spinner_depressed"
+        ]
+      }
+    },
+    "1904": {
+      "base_dir": "/home/gringo/Desktop/botwave-1904",
+      "stl_dir": "/home/gringo/Desktop/botwave-1904/stl",
+      "3mf_dir": "/home/gringo/Desktop/botwave-1904/3mf",
+      "color_batches": {
+        "black": [
+          "bw1904_keychain_drama",
+          "bw1904_phone_grip",
+          "bw1904_bottle_opener",
+          "bw1904_zipper_pull",
+          "bw1904_drama_tag"
+        ],
+        "ocean": [
+          "bw1904_keychain_drama",
+          "bw1904_phone_grip",
+          "bw1904_bottle_opener",
+          "bw1904_zipper_pull",
+          "bw1904_drama_tag"
+        ],
+        "grey": [
+          "bw1904_keychain_drama",
+          "bw1904_phone_grip",
+          "bw1904_bottle_opener",
+          "bw1904_zipper_pull",
+          "bw1904_drama_tag"
+        ]
+      }
+    }
+  },
+  "color_batches": {
+    "black": [
+      "botwave_logo_raised",
+      "botwave_logo_engraved",
+      "botwave_logo_depressed",
+      "botwave_paper_holder_raised",
+      "botwave_pen_organizer_depressed",
+      "botwave_card_holder_engraved",
+      "botwave_usb_case_depressed",
+      "botwave_antenna_clip_raised",
+      "botwave_cable_sleeve_depressed",
+      "botwave_esd_holder_raised",
+      "botwave_lighter_keychain_engraved",
+      "botwave_compartment_keychain_engraved"
+    ],
+    "grey": [
+      "botwave_clip_dispenser_engraved",
+      "botwave_sd_holder_engraved",
+      "botwave_mini_bot_raised"
+    ],
+    "ocean": [
+      "botwave_note_stand_raised",
+      "botwave_coaster_depressed",
+      "botwave_spinner_depressed"
+    ]
+  }
+}

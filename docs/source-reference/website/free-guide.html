@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Automation Setup Guide — Professional Self-Hosted Deployment | Bot-Wave</title>
+  <meta name="description" content="Step-by-step guide to deploying your own AI automation system using LM Studio. Windows, macOS, and Linux. Learn to automate operations 24/7. Complete control over your infrastructure." />
+  <meta name="keywords" content="LM Studio setup, host AI locally, private AI, self hosted AI, no surveillance AI, off grid AI, Windows AI setup, macOS AI, Bot-Wave" />
+  <meta property="og:title" content="AI Automation Setup Guide — Free Professional Training | Bot-Wave" />
+  <meta property="og:description" content="Learn to deploy professional AI automation on your infrastructure. Free step-by-step guide. Windows, macOS, and Linux. Self-hosted, independent operation." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@BotWave" />
+  <link rel="canonical" href="https://botwave.app/free-guide" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f59e0b'/><text x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-size='18' font-weight='bold' fill='%2309090b'>B</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #080808; --black2: #0c0c0c; --black3: #111111;
+      --card: #0e0e0e; --card-hover: #141414;
+      --border: #1a1111; --border-bright: rgba(220,20,60,0.2);
+      --crimson: #dc143c; --crimson-dim: #a01030; --crimson-bright: #ff1a4a; --crimson-glow: rgba(220,20,60,0.15);
+      --gold: #d4af37; --gold-dim: #b8962e; --gold-glow: rgba(212,175,55,0.15);
+      --bone: #e8dcc8; --muted: #8a7a6a; --ghost: #3a2a2a; --radius: 3px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--bone); line-height: 1.6; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--crimson-dim); border-radius: 3px; }
+    a { color: var(--gold); }
+
+    .embers { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .ember { position: absolute; width: 2px; height: 2px; background: var(--crimson); border-radius: 50%; opacity: 0; animation: emberFloat linear infinite; box-shadow: 0 0 6px var(--crimson), 0 0 12px rgba(220,20,60,0.3); }
+    @keyframes emberFloat { 0% { transform: translateY(100vh) translateX(0); opacity: 0; } 10% { opacity: 0.8; } 90% { opacity: 0.3; } 100% { transform: translateY(-20vh) translateX(30px); opacity: 0; } }
+    .scanlines::after { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.015) 3px, rgba(0,0,0,0.015) 6px); pointer-events: none; z-index: 9999; }
+    .divider { text-align: center; padding: 1.5rem 0; color: var(--crimson-dim); font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.8rem; opacity: 0.4; }
+
+    .topbar { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 2rem; background: rgba(8,8,8,0.95); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .brand { font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 900; color: var(--gold); text-decoration: none; letter-spacing: 4px; text-shadow: 0 0 20px var(--gold-glow); }
+    .back { color: var(--muted); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; }
+    .back:hover { color: var(--crimson); }
+
+    .btn-blood { display: inline-block; padding: 0.9rem 2.2rem; background: var(--crimson); color: #fff; font-family: 'Cinzel', serif; font-weight: 800; text-decoration: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; transition: all 0.3s; position: relative; overflow: hidden; }
+    .btn-blood::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); transition: left 0.5s; }
+    .btn-blood:hover::before { left: 100%; }
+    .btn-blood:hover { background: var(--crimson-bright); box-shadow: 0 0 30px var(--crimson-glow), 0 0 60px rgba(220,20,60,0.1); transform: translateY(-2px); }
+    .btn-bone { display: inline-block; padding: 0.85rem 2rem; background: transparent; color: var(--gold); font-family: 'Cinzel', serif; font-weight: 600; text-decoration: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 2px; font-size: 0.75rem; border: 1px solid var(--gold-dim); transition: all 0.3s; }
+    .btn-bone:hover { background: rgba(212,175,55,0.08); border-color: var(--gold); box-shadow: 0 0 20px var(--gold-glow); }
+
+    /* HERO */
+    .hero-lp { padding: 6rem 2rem 4rem; text-align: center; background: radial-gradient(ellipse at 50% 30%, rgba(220,20,60,0.04), transparent 70%); position: relative; z-index: 1; }
+    .free-badge { display: inline-block; background: var(--crimson); color: #fff; font-family: 'Cinzel', serif; font-weight: 800; font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; padding: 0.3rem 1.2rem; border-radius: 2px; margin-bottom: 1.5rem; }
+    .hero-lp h1 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: var(--bone); letter-spacing: 3px; line-height: 1.1; margin-bottom: 0.3rem; }
+    .hero-lp h1 span { color: var(--crimson); }
+    .hero-lp .tagline { font-family: 'Cinzel', serif; font-size: clamp(0.8rem, 1.5vw, 1rem); color: var(--gold); letter-spacing: 5px; text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0.9; }
+    .hero-lp p { max-width: 620px; margin: 0 auto 2rem; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    section { padding: 3rem 2rem; position: relative; z-index: 1; }
+    .inner { max-width: 800px; margin: 0 auto; }
+    .section-title { font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; text-align: center; margin-bottom: 0.5rem; color: var(--bone); letter-spacing: 3px; }
+    .section-sub { text-align: center; color: var(--muted); font-size: 0.9rem; max-width: 550px; margin: 0 auto 2rem; }
+
+    /* STEP CARDS */
+    .guide-step { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2.5rem 2rem; margin-bottom: 1.5rem; transition: all 0.3s; }
+    .guide-step:hover { border-color: var(--crimson-dim); box-shadow: 0 0 25px var(--crimson-glow); }
+    .guide-step .step-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+    .guide-step .step-num { font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 900; color: var(--crimson); flex-shrink: 0; width: 50px; text-align: center; }
+    .guide-step .step-title { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--gold); letter-spacing: 2px; }
+    .guide-step p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 0.8rem; }
+    .guide-step strong { color: var(--bone); }
+    .guide-step em { color: var(--crimson); font-style: normal; font-weight: 600; }
+
+    /* OS TABS */
+    .os-tabs { display: flex; gap: 0; margin: 1.2rem 0 0.8rem; border-bottom: 1px solid var(--border); }
+    .os-tab { padding: 0.6rem 1.2rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); cursor: pointer; border: 1px solid transparent; border-bottom: none; border-radius: 3px 3px 0 0; transition: all 0.2s; text-transform: uppercase; letter-spacing: 1px; }
+    .os-tab:hover { color: var(--bone); background: var(--black3); }
+    .os-tab.active { color: var(--gold); background: var(--black3); border-color: var(--border); }
+    .os-content { display: none; }
+    .os-content.active { display: block; }
+
+    /* CODE BLOCKS */
+    .code-block { background: var(--black2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--bone); margin: 0.8rem 0; line-height: 1.8; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+    .code-block .comment { color: var(--ghost); }
+    .code-block .cmd { color: var(--crimson); }
+    .code-block .output { color: var(--gold); }
+    .code-block .highlight { color: var(--crimson-bright); font-weight: bold; }
+
+    /* WARNING */
+    .warning-box { background: rgba(220,20,60,0.06); border: 1px solid rgba(220,20,60,0.2); border-radius: var(--radius); padding: 1.2rem 1.5rem; margin: 1rem 0; }
+    .warning-box .warn-title { font-family: 'Cinzel', serif; font-size: 0.85rem; color: var(--crimson); letter-spacing: 2px; margin-bottom: 0.3rem; text-transform: uppercase; }
+    .warning-box p { color: var(--muted); font-size: 0.85rem; margin: 0; }
+
+    /* REALITY CHECK */
+    .reality-box { background: var(--black3); border: 1px solid var(--gold-dim); border-radius: var(--radius); padding: 1.5rem 2rem; margin: 1.5rem 0; text-align: center; }
+    .reality-box h4 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 0.5rem; }
+    .reality-box p { color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; }
+
+    /* DIFFICULTY METER */
+    .difficulty { display: flex; align-items: center; gap: 0.6rem; margin: 0.5rem 0; }
+    .difficulty-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .difficulty-bar { display: flex; gap: 3px; }
+    .difficulty-dot { width: 12px; height: 12px; border-radius: 2px; background: var(--ghost); }
+    .difficulty-dot.filled { background: var(--crimson); }
+    .difficulty-dot.filled.easy { background: #2ecc71; }
+    .difficulty-dot.filled.medium { background: var(--gold); }
+    .difficulty-dot.filled.hard { background: var(--crimson); }
+
+    /* CTA BOX */
+    .cta-box { background: var(--card); border: 1px solid var(--crimson); border-radius: var(--radius); padding: 3rem 2rem; text-align: center; margin: 2rem 0; box-shadow: 0 0 60px var(--crimson-glow); }
+    .cta-box h3 { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 900; color: var(--bone); letter-spacing: 3px; margin-bottom: 0.5rem; }
+    .cta-box h3 span { color: var(--crimson); }
+    .cta-box p { color: var(--muted); max-width: 500px; margin: 0 auto 1.5rem; font-size: 0.95rem; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* CHECKLIST */
+    .checklist { list-style: none; margin: 1rem 0; }
+    .checklist li { padding: 0.5rem 0; color: var(--muted); font-size: 0.85rem; padding-left: 1.5rem; position: relative; }
+    .checklist li::before { content: '\2610'; position: absolute; left: 0; color: var(--crimson); font-size: 1rem; }
+    .checklist li.hard { color: var(--ghost); }
+    .checklist li.hard::before { content: '\2610'; color: var(--ghost); }
+
+    footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid var(--border); position: relative; z-index: 1; }
+    footer .brand { font-size: 1rem; display: block; margin-bottom: 0.5rem; }
+    footer p { color: var(--muted); font-size: 0.8rem; }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { color: var(--crimson); }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 0.6rem 1rem; }
+      .hero-lp { padding: 4rem 1.5rem 3rem; }
+      .hero-btns, .cta-btns { flex-direction: column; align-items: center; }
+      .btn-blood, .btn-bone { width: 100%; text-align: center; }
+      .os-tabs { flex-wrap: wrap; }
+      .guide-step { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body class="scanlines">
+
+<div class="embers" id="embers"></div>
+
+<div class="topbar">
+  <a href="index.html" class="brand">Bot-Wave</a>
+  <a href="index.html" class="back">&larr; Home</a>
+</div>
+
+<div class="hero-lp">
+  <div class="free-badge">Free Professional Guide</div>
+  <h1>Deploy Your Own <span>AI Automation</span> System</h1>
+  <div class="tagline">Complete Control. Professional Infrastructure. 24/7 Operation.</div>
+  <p>Step-by-step guide to deploying your own AI automation using <strong style="color:var(--gold)">LM Studio</strong> and open-source models. Works on <strong style="color:var(--bone)">Windows, macOS, and Linux</strong>. No coding required. Build production-grade automation on your hardware.</p>
+  <div class="hero-btns">
+    <a href="#step1" class="btn-blood">Start the Guide</a>
+    <a href="#skip-ahead" class="btn-bone">Just Set It Up For Me</a>
+  </div>
+</div>
+
+<div class="divider">&dagger; &dagger; &dagger;</div>
+
+<!-- WHY THIS MATTERS -->
+<section style="background: var(--black2);">
+  <div class="inner">
+    <h2 class="section-title">Why Host Your Own AI?</h2>
+    <p class="section-sub">Every time you use "ChatGPT," "Google Gemini," or any cloud AI, here's what happens to your data:</p>
+    <div class="warning-box">
+      <div class="warn-title">What Big Tech Does With Your Conversations</div>
+      <p>Your prompts are stored on their servers. Used to train their models. Shared with "partners." Accessible to employees. Subject to government subpoenas. You agreed to all of it in the Terms of Service nobody reads. <strong style="color:var(--bone)">When you host your own AI, none of this applies. Your conversations exist on your hard drive and nowhere else.</strong></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">&dagger; &dagger; &dagger;</div>
+
+<!-- WHAT YOU NEED -->
+<section>
+  <div class="inner">
+    <h2 class="section-title">What You Need</h2>
+    <p class="section-sub">Before we start, check your hardware. You probably already have everything.</p>
+    <ul class="checklist">
+      <li>A computer (Windows 10/11, macOS 12+, or Linux)</li>
+      <li>At least 8 GB of RAM (16 GB recommended for better models)</li>
+      <li>At least 10 GB of free disk space</li>
+      <li>Internet connection (only for the initial download &mdash; after that, everything runs offline)</li>
+    </ul>
+    <div class="reality-box">
+      <h4>Minimal Hardware Requirements</h4>
+      <p>This system runs on consumer hardware with standard internet. Old laptops, budget servers, home machines all work. If your computer can run a web browser, it can run your AI automation.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">&dagger; &dagger; &dagger;</div>
+
+<!-- STEP 1: DOWNLOAD LM STUDIO -->
+<section id="step1" style="background: var(--black2);">
+  <div class="inner">
+    <div class="guide-step">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div class="step-title">Download LM Studio</div>
+      </div>
+      <div class="difficulty">
+        <span class="difficulty-label">Difficulty:</span>
+        <div class="difficulty-bar">
+          <span class="difficulty-dot filled easy"></span>
+          <span class="difficulty-dot"></span>
+          <span class="difficulty-dot"></span>
+          <span class="difficulty-dot"></span>
+          <span class="difficulty-dot"></span>
+        </div>
+        <span class="difficulty-label">Easy</span>
+      </div>
+      <p><strong>LM Studio</strong> is a free app that lets you download and run AI models directly on your computer. No cloud. No account required. No data leaves your machine. It's the foundation of private AI.</p>
+
+      <div class="os-tabs" data-group="install">
+        <div class="os-tab active" onclick="switchTab(this, 'install', 'windows')">Windows</div>
+        <div class="os-tab" onclick="switchTab(this, 'install', 'mac')">macOS</div>
+        <div class="os-tab" onclick="switchTab(this, 'install', 'linux')">Linux</div>
+      </div>
+
+      <div class="os-content active" data-group="install" data-os="windows">
+        <div class="code-block">
+<span class="comment"># Windows Installation</span>
+
+<span class="cmd">1.</span> Go to <span class="output">lmstudio.ai</span>
+<span class="cmd">2.</span> Click <span class="highlight">"Download for Windows"</span>
+<span class="cmd">3.</span> Run the installer (.exe file)
+<span class="cmd">4.</span> Follow the setup wizard (Next > Next > Install)
+<span class="cmd">5.</span> Launch LM Studio from your Start Menu
+
+<span class="comment"># That's it. No command line needed.</span>
+        </div>
+      </div>
+
+      <div class="os-content" data-group="install" data-os="mac">
+        <div class="code-block">
+<span class="comment"># macOS Installation</span>
+
+<span class="cmd">1.</span> Go to <span class="output">lmstudio.ai</span>
+<span class="cmd">2.</span> Click <span class="highlight">"Download for Mac"</span>
+   <span class="comment">- Apple Silicon (M1/M2/M3): select ARM version</span>
+   <span class="comment">- Intel Mac: select Intel version</span>
+<span class="cmd">3.</span> Open the .dmg file
+<span class="cmd">4.</span> Drag LM Studio to your Applications folder
+<span class="cmd">5.</span> Launch from Applications (right-click > Open first time)
+
+<span class="comment"># M1/M2/M3 Macs run AI models extremely well.</span>
+        </div>
+      </div>
+
+      <div class="os-content" data-group="install" data-os="linux">
+        <div class="code-block">
+<span class="comment"># Linux Installation</span>
+
+<span class="cmd">1.</span> Go to <span class="output">lmstudio.ai</span>
+<span class="cmd">2.</span> Download the <span class="highlight">.AppImage</span> file
+<span class="cmd">3.</span> Make it executable:
+   <span class="output">chmod +x LM-Studio-*.AppImage</span>
+<span class="cmd">4.</span> Run it:
+   <span class="output">./LM-Studio-*.AppImage</span>
+
+<span class="comment"># Works on Ubuntu, Debian, Fedora, Kali, etc.</span>
+<span class="comment"># This is what Kyle runs on his Kali Linux setup.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2: DOWNLOAD A MODEL -->
+<section>
+  <div class="inner">
+    <div class="guide-step">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div class="step-title">Download Your First AI Model</div>
+      </div>
+      <div class="difficulty">
+        <span class="difficulty-label">Difficulty:</span>
+        <div class="difficulty-bar">
+          <span class="difficulty-dot filled easy"></span>
+          <span class="difficulty-dot filled easy"></span>
+          <span class="difficulty-dot"></span>
+          <span class="difficulty-dot"></span>
+          <span class="difficulty-dot"></span>
+        </div>
+        <span class="difficulty-label">Easy</span>
+      </div>
+      <p>Now you'll download an actual AI model that runs entirely on your machine. This model lives on your hard drive &mdash; <em>no internet connection needed after download</em>. Google can't read it. The government can't subpoena it. It's yours.</p>
+
+      <div class="code-block">
+<span class="comment"># Inside LM Studio:</span>
+
+<span class="cmd">1.</span> Click the <span class="highlight">Search</span> icon (magnifying glass) in the left sidebar
+<span class="cmd">2.</span> Search for: <span class="output">Llama 3.2 3B</span>
+<span class="cmd">3.</span> Look for the <span class="highlight">GGUF</span> version (Q4_K_M is a good balance)
+<span class="cmd">4.</span> Click <span class="highlight">Download</span>
+
+<span class="comment"># File size: ~2 GB. Download time depends on your internet.</span>
+<span class="comment"># Once downloaded, this model runs 100% offline.</span>
+      </div>
+
+      <p><strong>Which model to choose:</strong></p>
+      <ul class="checklist">
+        <li><strong>8 GB RAM:</strong> Llama 3.2 3B (fast, lightweight, great for most tasks)</li>
+        <li><strong>16 GB RAM:</strong> Llama 3.1 8B (smarter, handles complex questions)</li>
+        <li><strong>32 GB+ RAM:</strong> Qwen 2.5 14B or Mistral Large (near-GPT-4 quality)</li>
+      </ul>
+
+      <div class="warning-box">
+        <div class="warn-title">Privacy Note</div>
+        <p>Once downloaded, <strong style="color:var(--bone)">disconnect from the internet</strong> if you want. The model runs entirely on your CPU/GPU. No phone-home. No telemetry. No cloud dependency. This is what "off-grid AI" actually means.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3: YOUR FIRST CONVERSATION -->
+<section style="background: var(--black2);">
+  <div class="inner">
+    <div class="guide-step">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div class="step-title">Your First Private Conversation</div>
+      </div>
+      <div class="difficulty">
+        <span class="difficulty-label">Difficulty:</span>
+        <div class="difficulty-bar">
+          <span class="difficulty-dot filled easy"></span>
+          <span class="difficulty-dot"></span>
+          <span class="difficulty-dot"></span>
+          <span class="difficulty-dot"></span>
+          <span class="difficulty-dot"></span>
+        </div>
+        <span class="difficulty-label">Easy</span>
+      </div>
+      <p>Time to talk to your own private AI. No account needed. No data collected. Just you and your machine.</p>
+
+      <div class="code-block">
+<span class="comment"># Inside LM Studio:</span>
+
+<span class="cmd">1.</span> Click the <span class="highlight">Chat</span> icon in the left sidebar
+<span class="cmd">2.</span> Select your downloaded model from the dropdown
+<span class="cmd">3.</span> Type a message and press Enter
+
+<span class="comment"># Try these:</span>
+<span class="output">"Draft a bid for a 3-bedroom bathroom remodel"</span>
+<span class="output">"Explain what a P&L statement is in simple terms"</span>
+<span class="output">"Write a professional email to a difficult client"</span>
+
+<span class="comment"># This conversation exists ONLY on your computer.</span>
+<span class="comment"># No server. No log. No third party. Just you.</span>
+      </div>
+
+      <p>Congratulations &mdash; you now have a private AI running on your own hardware. <strong>No Big Tech involved. No data harvested.</strong> This is what freedom looks like.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">&dagger; &dagger; &dagger;</div>
+
+<!-- THE REALITY CHECK -->
+<section>
+  <div class="inner">
+    <div class="cta-box" style="box-shadow: 0 0 40px var(--gold-glow); border-color: var(--gold-dim);">
+      <h3 style="font-size:1.3rem;">You Now Have Private AI. <span style="color:var(--gold);">But Here's the Thing...</span></h3>
+      <p>What you've built so far is a chat window on your computer. Powerful? Yes. But to turn this into a real AI assistant that <strong style="color:var(--bone)">works for you 24/7</strong> &mdash; automating tasks, running on your phone, answering customers, generating content &mdash; that's where it gets technical. Keep reading if you want to go deeper, or skip ahead if you want us to handle the hard parts.</p>
+      <div class="cta-btns">
+        <a href="#step4" class="btn-bone">I Want to Keep Going (Advanced)</a>
+        <a href="#skip-ahead" class="btn-blood">Just Do It For Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">&dagger; &dagger; &dagger;</div>
+
+<!-- STEP 4: LOCAL API SERVER -->
+<section id="step4" style="background: var(--black2);">
+  <div class="inner">
+    <div class="guide-step">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div class="step-title">Turn LM Studio Into an API Server</div>
+      </div>
+      <div class="difficulty">
+        <span class="difficulty-label">Difficulty:</span>
+        <div class="difficulty-bar">
+          <span class="difficulty-dot filled medium"></span>
+          <span class="difficulty-dot filled medium"></span>
+          <span class="difficulty-dot filled medium"></span>
+          <span class="difficulty-dot"></span>
+          <span class="difficulty-dot"></span>
+        </div>
+        <span class="difficulty-label">Moderate</span>
+      </div>
+      <p>To make your AI available to other apps (like Telegram, your phone, or custom scripts), you need to run LM Studio as a <strong>local API server</strong>. This is where things start getting technical.</p>
+
+      <div class="os-tabs" data-group="api">
+        <div class="os-tab active" onclick="switchTab(this, 'api', 'windows')">Windows</div>
+        <div class="os-tab" onclick="switchTab(this, 'api', 'mac')">macOS</div>
+        <div class="os-tab" onclick="switchTab(this, 'api', 'linux')">Linux</div>
+      </div>
+
+      <div class="os-content active" data-group="api" data-os="windows">
+        <div class="code-block">
+<span class="comment"># In LM Studio:</span>
+<span class="cmd">1.</span> Click the <span class="highlight">Developer</span> tab (</> icon) in the left sidebar
+<span class="cmd">2.</span> Select your model from the dropdown
+<span class="cmd">3.</span> Click <span class="highlight">"Start Server"</span>
+<span class="cmd">4.</span> Note the URL: <span class="output">http://localhost:1234</span>
+
+<span class="comment"># To test it, open PowerShell and run:</span>
+<span class="output">curl http://localhost:1234/v1/models</span>
+
+<span class="comment"># If Windows Firewall pops up, click "Allow"</span>
+<span class="comment"># You may need to allow it through Windows Defender too</span>
+        </div>
+      </div>
+
+      <div class="os-content" data-group="api" data-os="mac">
+        <div class="code-block">
+<span class="comment"># In LM Studio:</span>
+<span class="cmd">1.</span> Click the <span class="highlight">Developer</span> tab (</> icon) in the left sidebar
+<span class="cmd">2.</span> Select your model from the dropdown
+<span class="cmd">3.</span> Click <span class="highlight">"Start Server"</span>
+<span class="cmd">4.</span> Note the URL: <span class="output">http://localhost:1234</span>
+
+<span class="comment"># To test it, open Terminal and run:</span>
+<span class="output">curl http://localhost:1234/v1/models</span>
+
+<span class="comment"># macOS may ask for network permissions — allow it</span>
+        </div>
+      </div>
+
+      <div class="os-content" data-group="api" data-os="linux">
+        <div class="code-block">
+<span class="comment"># In LM Studio:</span>
+<span class="cmd">1.</span> Click the <span class="highlight">Developer</span> tab (</> icon) in the left sidebar
+<span class="cmd">2.</span> Select your model from the dropdown
+<span class="cmd">3.</span> Click <span class="highlight">"Start Server"</span>
+<span class="cmd">4.</span> Note the URL: <span class="output">http://localhost:1234</span>
+
+<span class="comment"># To test it, open Terminal:</span>
+<span class="output">curl http://localhost:1234/v1/models</span>
+
+<span class="comment"># If using UFW firewall:</span>
+<span class="output">sudo ufw allow 1234</span>
+        </div>
+      </div>
+
+      <p>Your AI is now running as an API server on your machine. Any app on your local network can talk to it. But making it accessible from your <em>phone</em> or from the <em>internet</em> requires more setup...</p>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 5: CONNECTING TO TELEGRAM -->
+<section>
+  <div class="inner">
+    <div class="guide-step">
+      <div class="step-header">
+        <div class="step-num">5</div>
+        <div class="step-title">Connect Your AI to Telegram</div>
+      </div>
+      <div class="difficulty">
+        <span class="difficulty-label">Difficulty:</span>
+        <div class="difficulty-bar">
+          <span class="difficulty-dot filled hard"></span>
+          <span class="difficulty-dot filled hard"></span>
+          <span class="difficulty-dot filled hard"></span>
+          <span class="difficulty-dot filled hard"></span>
+          <span class="difficulty-dot"></span>
+        </div>
+        <span class="difficulty-label">Advanced</span>
+      </div>
+      <p>This is where most people get stuck. To talk to your AI from your phone, you need to:</p>
+      <ul class="checklist">
+        <li>Create a Telegram bot via @BotFather</li>
+        <li>Write a Python script to bridge the bot and LM Studio</li>
+        <li>Install Python and dependencies (pip, python-telegram-bot, requests)</li>
+        <li>Configure the bot token and API endpoint</li>
+        <li>Handle message parsing, error handling, and timeouts</li>
+        <li>Set up the script to run in the background on boot</li>
+        <li class="hard">Expose your local server securely (ngrok, reverse proxy, or VPN)</li>
+        <li class="hard">Handle SSL certificates for secure connections</li>
+        <li class="hard">Manage model context windows and conversation memory</li>
+      </ul>
+
+      <div class="code-block">
+<span class="comment"># Example bridge script (Python — you'll need to customize this):</span>
+
+<span class="output">pip install python-telegram-bot requests</span>
+
+<span class="comment"># Then create a file called bot.py with approximately</span>
+<span class="comment"># 80-120 lines of Python code that handles:</span>
+<span class="comment">#   - Telegram webhook/polling</span>
+<span class="comment">#   - Message forwarding to LM Studio API</span>
+<span class="comment">#   - Response formatting</span>
+<span class="comment">#   - Error handling</span>
+<span class="comment">#   - Conversation history management</span>
+<span class="comment">#   - Rate limiting</span>
+<span class="comment">#   - Graceful restarts</span>
+
+<span class="comment"># This is where coding knowledge becomes necessary.</span>
+      </div>
+
+      <div class="warning-box">
+        <div class="warn-title">Heads Up</div>
+        <p>Steps 5-7 require <strong style="color:var(--bone)">programming knowledge</strong>, familiarity with command-line tools, and understanding of networking concepts. If terms like "API endpoint," "webhook," "reverse proxy," and "systemd service" don't mean anything to you, that's completely normal &mdash; most people aren't developers. <em style="color:var(--crimson)">This is exactly why we built the done-for-you service.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 6: AUTOMATION -->
+<section style="background: var(--black2);">
+  <div class="inner">
+    <div class="guide-step">
+      <div class="step-header">
+        <div class="step-num">6</div>
+        <div class="step-title">Automate Everything</div>
+      </div>
+      <div class="difficulty">
+        <span class="difficulty-label">Difficulty:</span>
+        <div class="difficulty-bar">
+          <span class="difficulty-dot filled hard"></span>
+          <span class="difficulty-dot filled hard"></span>
+          <span class="difficulty-dot filled hard"></span>
+          <span class="difficulty-dot filled hard"></span>
+          <span class="difficulty-dot filled hard"></span>
+        </div>
+        <span class="difficulty-label">Expert</span>
+      </div>
+      <p>This is the final level. To make your AI actually <em>work for you</em> &mdash; posting content, handling customers, generating reports, monitoring markets &mdash; you need to build automation pipelines.</p>
+
+      <ul class="checklist">
+        <li class="hard">Write cron jobs or Windows Task Scheduler tasks</li>
+        <li class="hard">Build API integrations (Twitter, Stripe, email, etc.)</li>
+        <li class="hard">Create prompt templates for each bot personality</li>
+        <li class="hard">Set up monitoring and error alerting</li>
+        <li class="hard">Handle rate limits and API quotas</li>
+        <li class="hard">Build a content pipeline (generate, review, post)</li>
+        <li class="hard">Manage multiple bot instances simultaneously</li>
+        <li class="hard">Create a lead nurturing drip sequence</li>
+        <li class="hard">Set up analytics and performance tracking</li>
+      </ul>
+
+      <p>This is what Kyle spent <strong>48 hours straight</strong> building. 13 bots. 12 automation scripts. Cron jobs running every 45 minutes. Multi-platform posting. Lead tracking. Revenue monitoring. All running on a single machine.</p>
+
+      <p>It's absolutely doable &mdash; <strong>if you have the time, the patience, and the technical knowledge.</strong></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">&dagger; &dagger; &dagger;</div>
+
+<!-- STEP 7: THE SHORTCUT -->
+<section id="skip-ahead">
+  <div class="inner">
+    <div class="cta-box">
+      <div class="free-badge" style="margin-bottom:1.2rem;">The Shortcut</div>
+      <h3>Or Let Us <span>Do the Hard Part</span></h3>
+      <p>Steps 1-3 are free and easy. Steps 4-6 take days, coding skills, and a lot of troubleshooting. <strong style="color:var(--bone)">That's where we come in.</strong></p>
+      <p style="color:var(--bone);font-size:1rem;margin-bottom:0.5rem;">We handle the entire setup:</p>
+      <ul class="checklist" style="text-align:left;max-width:400px;margin:0 auto 1.5rem;">
+        <li style="color:var(--bone);">Custom AI trained on your industry</li>
+        <li style="color:var(--bone);">Delivered to your Telegram &mdash; works on your phone</li>
+        <li style="color:var(--bone);">Automation scripts pre-configured</li>
+        <li style="color:var(--bone);">Zero coding required from you</li>
+        <li style="color:var(--bone);">Ongoing support when you need help</li>
+        <li style="color:var(--bone);">All data stays private &mdash; no Big Tech involved</li>
+      </ul>
+      <div class="cta-btns">
+        <a href="https://buy.stripe.com/cNi6oG0IV0JgccT1zkgrS0y" class="btn-blood">Starter &mdash; $9/mo</a>
+        <a href="https://buy.stripe.com/9B6aEW2R377E0ubcdYgrS0z" class="btn-blood">Builder &mdash; $29/mo</a>
+        <a href="https://buy.stripe.com/bJecN40IVbnU2Cj1zkgrS0A" class="btn-blood">Boss &mdash; $49/mo</a>
+      </div>
+      <p style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--ghost);margin-top:1rem;">Less than a coffee per month. Locks in for life.</p>
+    </div>
+
+    <div class="reality-box" style="margin-top:2rem;">
+      <h4>Or Go Full Independence</h4>
+      <p>Want the complete system &mdash; every config, every script, every automation? One payment. No subscription. Own everything.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;">
+        <a href="https://buy.stripe.com/14A8wO8bn4Zwgt90vggrS0D" class="btn-bone">Full Blueprint &mdash; $47</a>
+        <a href="https://buy.stripe.com/bJe6oGbnz77E4Kr51MgrS09" class="btn-bone">Done For You Build &mdash; $149</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">&dagger; &dagger; &dagger;</div>
+
+<!-- FINAL MESSAGE -->
+<section style="background: var(--black2); text-align: center; padding: 4rem 2rem;">
+  <div class="inner">
+    <h2 class="section-title" style="margin-bottom:1rem;">The Point Is This:</h2>
+    <p style="color:var(--muted);font-size:1.05rem;line-height:1.8;max-width:600px;margin:0 auto 1.5rem;"><strong style="color:var(--bone);">You don't need Google's permission to have AI.</strong> You don't need Amazon's cloud. You don't need a computer science degree. A founder proved that with an old laptop and a few days off work.</p>
+    <p style="color:var(--muted);font-size:1.05rem;line-height:1.8;max-width:600px;margin:0 auto 1.5rem;">Whether you DIY it or let us handle the setup &mdash; the result is the same: <strong style="color:var(--crimson);">private AI that answers to you. Not to shareholders. Not to data brokers. Not to three-letter agencies.</strong></p>
+    <p style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);letter-spacing:3px;margin-top:2rem;">For the ones who don't want to conform.</p>
+    <div style="margin-top:2rem;">
+      <a href="https://t.me/moneymakingmitch1904_bot" target="_blank" class="btn-blood">Talk to Private AI Free</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="brand">Bot-Wave</a>
+  <p>
+    <a href="https://t.me/MoneyMakingMitchell1904">Telegram</a> &bull;
+    <a href="https://x.com/BotWave">X / Twitter</a> &bull;
+    <a href="index.html">Home</a> &bull;
+    <a href="enterprise.html">Enterprise</a>
+  </p>
+  <p>Built by a founder on an old laptop. Open-source. Private. No corporate middleman.</p>
+  <p>Your data is yours. Always.</p>
+  <p>&copy; 2026 Bot-Wave. All rights reserved.</p>
+</footer>
+
+<script>
+// Embers
+(function(){
+  var c = document.getElementById('embers');
+  for (var i = 0; i < 25; i++) {
+    var e = document.createElement('div');
+    e.className = 'ember';
+    e.style.left = Math.random() * 100 + '%';
+    e.style.animationDuration = (6 + Math.random() * 10) + 's';
+    e.style.animationDelay = Math.random() * 8 + 's';
+    e.style.width = e.style.height = (1 + Math.random() * 2) + 'px';
+    c.appendChild(e);
+  }
+})();
+
+// OS Tab Switching
+function switchTab(el, group, os) {
+  // Update tab styling
+  el.parentElement.querySelectorAll('.os-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  // Show correct content
+  document.querySelectorAll('.os-content[data-group="' + group + '"]').forEach(c => c.classList.remove('active'));
+  document.querySelector('.os-content[data-group="' + group + '"][data-os="' + os + '"]').classList.add('active');
+}
+</script>
+
+</body>
+</html>

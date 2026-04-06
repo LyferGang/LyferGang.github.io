@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  polyclaw:
+    image: "${POLYCLAW_IMAGE:-polyclaw/gateway:latest}"
+    env_file:
+      - .env
+    environment:
+      - OLLAMA_HOST=${OLLAMA_HOST}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    # Strong isolation: internal network only, no host networking
+    networks:
+      - internal_net
+    restart: "no"
+    read_only: true
+    tmpfs:
+      - /tmp
+    user: "1000:1000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    shm_size: 64M
+    ulimits:
+      nofile:
+        soft: 1024
+        hard: 4096
+    volumes:
+      # Mount a read-only run dir if needed (gateway should drop privileges)
+      - ./data/run:/var/run/polyclaw:ro
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "3"
+    # Minimize permissions: don't allow access to docker socket, host network, or other hosts
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+networks:
+  internal_net:
+    internal: true

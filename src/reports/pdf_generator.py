@@ -73,7 +73,7 @@ class ReportGenerator:
             textColor=BRAND_TEAL, spaceBefore=16, spaceAfter=8
         ))
         self.styles.add(ParagraphStyle(
-            name="BodyText", fontName="Helvetica", fontSize=10,
+            name="BwBody", fontName="Helvetica", fontSize=10,
             textColor=BRAND_DARK, leading=14, spaceAfter=6
         ))
         self.styles.add(ParagraphStyle(
@@ -204,7 +204,7 @@ class ReportGenerator:
         # Notes
         if notes:
             elements.append(Paragraph("Notes", self.styles["SectionHeader"]))
-            elements.append(Paragraph(notes, self.styles["BodyText"]))
+            elements.append(Paragraph(notes, self.styles["BwBody"]))
 
         self._build_doc(output_path, elements)
         return output_path
@@ -270,7 +270,7 @@ class ReportGenerator:
         if not recs:
             recs.append("All metrics look healthy. Keep up the great work!")
         for rec in recs:
-            elements.append(Paragraph(f"• {rec}", self.styles["BodyText"]))
+            elements.append(Paragraph(f"• {rec}", self.styles["BwBody"]))
 
         self._build_doc(output_path, elements)
         return output_path

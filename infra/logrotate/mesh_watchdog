@@ -1,0 +1,15 @@
+/var/log/mesh_watchdog.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    create 640 root adm
+    sharedscripts
+    postrotate
+        # send HUP to journald-backed service if using file logging
+        systemctl kill -s HUP mesh_watchdog.service >/dev/null 2>&1 || true
+    endscript
+}

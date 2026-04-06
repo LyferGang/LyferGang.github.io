@@ -1,0 +1,32 @@
+{
+  "gateway": {
+    "listen": "127.0.0.1:8080",
+    "image": "${POLYCLAW_IMAGE:-polyclaw/gateway:latest}",
+    "ollama_host": "${OLLAMA_HOST}",
+    "execution": {
+      "isolation": "docker",
+      "container_image": "${POLYCLAW_AGENT_IMAGE:-polyclaw/agent:latest}",
+      "timeout_seconds": 30
+    }
+  },
+  "security": {
+    "zero_trust": true,
+    "allowed_hosts": [
+      "127.0.0.1",
+      "${OLLAMA_HOST}"
+    ],
+    "drop_privileges": true,
+    "max_capabilities": []
+  },
+  "integrations": {
+    "openai": { "api_key_env": "OPENAI_API_KEY" },
+    "anthropic": { "api_key_env": "ANTHROPIC_API_KEY" }
+  },
+  "logging": {
+    "level": "WARN",
+    "redact_env": [
+      "OPENAI_API_KEY",
+      "ANTHROPIC_API_KEY"
+    ]
+  }
+}

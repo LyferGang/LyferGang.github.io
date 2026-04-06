@@ -1,0 +1,18 @@
+Subject: Hardened Botwave GuardDog staging package — ready for review & pilot
+
+Hi <Name>,
+
+I’m sharing a hardened, enterprise-ready staging bundle of "Botwave GuardDog" — an active gateway watchdog for Polyclaw that detects beaconing, DNS tunneling, and DLP leaks and integrates with SIEM/Tailscale/containment flows.
+
+What I’m delivering:
+- A sanitized repo bundle with schema, CI, tests, and a hardened deploy flow (runs as non-root 'polyclaw' user, grants only CAP_NET_RAW).
+- Pinned dependencies and validated manifest checks.
+- Packaging scripts and a .deb build flow (requires fpm on your build host).
+- A short QA & rollout checklist and a minimal metrics endpoint (Prometheus).
+
+Why this matters:
+- Low-risk staging deploy (no root runtime) with immediate observability signals.
+- Easy to integrate into your operations pipeline and internal package repository.
+- Designed so an operations engineer can deploy and verify in under an hour in a VM snapshot.
+
+Asks

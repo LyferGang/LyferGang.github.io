@@ -1,0 +1,50 @@
+{
+  "name": "GuardDog Mesh Watchdog",
+  "version": "1.0",
+  "description": "Active egress/ingress monitor for Polyclaw gateway. Red-team heuristics, strict DLP, behavioral analysis, and auto-remediation.",
+  "log_path": "/var/log/mesh_watchdog.log",
+  "containment_script": "/usr/local/bin/polyclaw_containment.sh",
+  "tailscale_mesh_cidr": "100.64.0.0/10",
+  "polyclaw_ports": [443, 8443, 80],
+  "allowed_ips": [
+    "100.64.0.5",
+    "100.64.0.10"
+  ],
+  "sensitive_patterns": {
+    "aws_access_key_id": "(?:AKIA|ASIA)[A-Z0-9]{16}",
+    "aws_secret": "(?:[A-Za-z0-9/+=]{40})",
+    "jwt": "[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}",
+    "pem_private_key": "-----BEGIN (?:RSA |)PRIVATE KEY-----",
+    "ssn": "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+    "email": "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}",
+    "credit_card": "\\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|6(?:011|5[0-9]{2})[0-9]{12})\\b"
+  },
+  "sensitive_ports": {
+    "ssh": 22,
+    "rdp": 3389
+  },
+  "behavior": {
+    "beaconing_window_seconds": 300,
+    "beaconing_min_events": 6,
+    "beaconing_periodicity_stddev_threshold": 2.0,
+    "dns_tunnel_entropy_threshold": 4.5,
+    "dns_tunnel_label_length_threshold": 50
+  },
+  "remediation": {
+    "auto_contain_on_critical": true,
+    "auto_block_ip_with_iptables": true,
+    "criticality_map": {
+      "sensitive_data_leak": "critical",
+      "outbound_ssh_rdp_unknown_external": "critical",
+      "beaconing_detected": "high",
+      "dns_tunnel_suspected": "high",
+      "unauthorized_ingress": "high"
+    }
+  },
+  "runtime": {
+    "interface": "eth0",
+    "bpf_filter": "ip and (tcp or udp)",
+    "capture_store": 0,
+    "history_max_per_dst": 256
+  }
+}

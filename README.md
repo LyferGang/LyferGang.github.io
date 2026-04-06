@@ -1,173 +1,207 @@
-# Botwave Platform
+# Botwave
 
-**AI-powered customer communication platform for trade businesses**
+**AI that answers your phone 24/7. Sends quotes in 30 seconds. Books jobs while you sleep.**
 
-Built for baby boomer contractors who are losing $86,000/year in missed calls.
+---
 
-## What is Botwave?
+## The Problem
 
-Botwave answers calls 24/7 for plumbers, HVAC techs, electricians, roofers, and general contractors. It speaks trade — knows the difference between a drain cleaning and a slab leak. It quotes the right price using the contractor's actual rates. And it books the appointment.
+You're on a job. Phone rings. You can't answer — hands are wet, or you're under a sink. Call goes to voicemail.
 
-**Built by a plumber. For people like his dad.**
+**85% of those callers never call back.** They call the next plumber on Google.
+
+**That's $86,000/year in lost revenue.** Per contractor.
+
+---
+
+## What Botwave Does
+
+| Feature | What Happens |
+|---------|--------------|
+| **Answers Calls 24/7** | Customer texts or calls. Bot responds instantly — day or night. |
+| **Sends Instant Quotes** | "Kitchen sink clogged" → $196–$468 quote in seconds. Uses YOUR rates. |
+| **Photo-to-Bid** | Customer sends job site photo. Bot returns professional PDF estimate in 30 seconds. |
+| **Books Appointments** | Self-service scheduling. No back-and-forth texts. |
+| **Collects Payments** | Stripe integration. Deposits paid before you arrive. |
+| **Manages Crew** | Clock in/out, payroll, materials — all via text. |
+
+---
+
+## How It Works
+
+**Customer Experience:**
+1. Customer has a problem (leak, electrical issue, AC broken)
+2. They text or call your Botwave number
+3. Bot answers instantly, diagnoses the issue
+4. Bot sends quote using your actual pricing
+5. Customer books appointment and pays deposit
+6. You get notified. Job is on your calendar.
+
+**Your Experience:**
+1. We onboard you (60-90 min VIP session)
+2. We organize your business files
+3. We set up your pricing in the system
+4. We give you a dedicated number
+5. You keep working. Bot handles the phone.
+
+---
+
+## Pricing
+
+| Plan | Price | Best For |
+|------|-------|----------|
+| **Starter** | $29/mo | Solo operator. 1 channel (SMS or Phone), 25 quotes/month. |
+| **Pro** | $79/mo | 3-8 person shop. All channels, unlimited quotes, photo-to-bid. |
+| **Business** | $149/mo | 8-20 people. Everything unlimited + materials, change orders. |
+
+**14-day free trial. No contracts. Cancel anytime.**
+
+---
+
+## Supported Channels
+
+Customer can reach you via:
+- **Phone calls** (voice)
+- **SMS texts**
+- **Telegram**
+- **Discord**
+- **Slack**
+- **Signal**
+- **WhatsApp**
+- **Web chat** (your website)
+- **iMessage**
+
+**Pick what your customers use. We handle the rest.**
+
+---
+
+## Supported Trades
+
+- Plumbing
+- Electrical
+- HVAC
+- Roofing
+- General Contracting
+- **Trucking** (owner-operators & small fleets)
+
+More trades added quarterly.
+
+---
 
 ## Quick Start
 
 ```bash
-# Set your trade
-export BOTWAVE_TRADE=plumbing_v1
+# 1. Clone
+git clone https://github.com/LyferGang/LyferGang.github.io.git
+cd LyferGang.github.io
 
-# Run the engine
-python src/core/botwave_engine.py
+# 2. Configure
+cp config/.env.example .env
+# Edit with your OpenRouter API key (or use local Ollama)
 
-# Or use the setup script
-./scripts/setup/setup.sh
+# 3. Start
+chmod +x botwave-start.sh
+./botwave-start.sh
 ```
-
-## Architecture
-
-```
-Customer (any channel)
-    │
-    ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    OPENCLAW ROUTING LAYER                   │
-│  WhatsApp │ SMS │ Web │ Email │ Phone │ Messenger │ Discord │
-└─────────────────────────────────────────────────────────────┘
-    │
-    ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    BOTWAVE INTELLIGENCE                     │
-├─────────────┬─────────────┬─────────────┬─────────────────┤
-│  Customer   │  Quoting    │  Photo-to-  │  Crew           │
-│  Agent      │  Agent      │  Bid Agent  │  Agent          │
-│             │             │             │                 │
-│  • Answers  │  • Detects  │  • Image    │  • Clock in/out │
-│  • Captures │    service  │    analysis │  • Payroll calc │
-│  • Books    │  • Applies  │  • Material │  • Materials    │
-│  • Quotes   │    rates    │    takeoff  │    tracking     │
-└─────────────┴─────────────┴─────────────┴─────────────────┘
-    │
-    ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    OUTPUT LAYER                             │
-│  PDF Estimates │ SMS Confirmations │ Stripe Payments       │
-└─────────────────────────────────────────────────────────────┘
-```
-
-## Directory Structure
-
-```
-botwave_organized/
-├── src/
-│   ├── core/           # Engine, orchestrator, gatekeeper, strategist
-│   ├── bots/           # Specialized bots (plumbing, personal, demo, etc.)
-│   ├── agents/         # AI agents (captain, patcher, ghost, scribe, etc.)
-│   ├── frontend/       # Web UI, dashboard, websites
-│   ├── backend/        # API endpoints
-│   ├── mcp/            # MCP server integration
-│   └── scraper/        # Web scraping tools
-├── docs/
-│   ├── pitch/          # Pitch decks, proposals, one-pagers
-│   ├── specs/          # Architecture docs, status, guides
-│   ├── guides/         # Setup and usage guides
-│   ├── operations/     # Runbooks, deploy guides
-│   └── archive/        # Historical materials, extracted zips
-├── config/
-│   ├── credentials/    # Tokens, env files (keep secure!)
-│   ├── tailscale/      # Tailscale mesh configs
-│   ├── cloudflare/     # Cloudflare settings
-│   ├── github/         # GitHub workflows
-│   ├── ollama/         # Ollama LLM configs
-│   └── polyclaw/       # Security containment configs
-├── scripts/
-│   ├── deploy/         # Deployment scripts
-│   ├── setup/          # Installation and setup
-│   ├── automation/     # Automation tools (Scrypt Keeper)
-│   └── ops/            # Operations scripts
-├── assets/
-│   ├── logos/          # Brand assets
-│   ├── decks/          # Presentations
-│   └── screenshots/    # UI screenshots
-└── infra/
-    ├── docker/         # Docker configs
-    ├── systemd/        # System services
-    ├── distributed/    # Laptop ↔ Desktop GPU ↔ Cloud docs
-    └── security/       # GuardDog, Polyclaw security
-```
-
-## Supported Trades
-
-| Trade | Services | Example | Price Range |
-|-------|----------|---------|-------------|
-| **Plumbing** | 15 services | "Kitchen drain clogged" → Drain Cleaning | $196-$468 |
-| **Electrical** | 12 services | "Need panel upgrade" → Panel Upgrade | $1,800-$3,500 |
-| **HVAC** | 14 services | "AC not cooling" → AC Repair | $150-$650 |
-| **Roofing** | 10 services | "Roof is leaking" → Leak Repair | $350-$1,200 |
-| **General** | 8 services | "Kitchen remodel" → Kitchen Remodel | $15K-$50K |
-
-## Key Components
-
-### Core Platform
-- **botwave_engine.py** - Main orchestrator and dispatcher
-- **gatekeeper.py** - Subscription tier validation
-- **orchestrator.py** - Task assignment with pressure checking
-- **strategist.py** - Trade-agnostic analyst for findings
-
-### Specialized Bots
-- **botwave_plumbing_bot.py** - Plumbing-specific AI
-- **botwave_personal_bot.py** - Personal use bot
-- **botwave_public_demo_bot.py** - Public demonstration
-- **botwave_system_cleaner.py** - System maintenance
-
-### Agents (BOTWAVE.APP)
-- **captain** - Main coordination agent
-- **patcher** - Maintenance and updates
-- **ghost** - Security/deletion
-- **scribe** - Documentation
-- **contentbot** - Content creation
-- **sentinel** - Monitoring
-
-### Security
-- **GuardDog** - Mesh watchdog for network monitoring
-- **Polyclaw** - Containment and security system
-- **Siphoner** - OSINT analysis for attack surface mapping
-
-## Deployment
-
-See [scripts/deploy/](scripts/deploy/) for deployment options:
-- `botwave_deploy_final1.sh` - Primary deployment
-- `botwave_deploy_final2.sh` - Mesh watchdog deployment
-
-## Configuration
-
-Trade configs in [config/](config/):
-- `trade_configs.yaml` - Per-trade settings
-- `subscription_tiers.json` - Pricing tiers
-
-## Documentation
-
-- [docs/specs/BOTWAVE_STATUS.md](docs/specs/BOTWAVE_STATUS.md) - Current status
-- [docs/specs/BOTWAVE_USAGE_GUIDE.md](docs/specs/BOTWAVE_USAGE_GUIDE.md) - Usage guide
-- [docs/specs/BUSINESS_PLAN.md](docs/specs/BUSINESS_PLAN.md) - Business plan
-- [docs/operations/OPS_RUNBOOK.md](docs/operations/OPS_RUNBOOK.md) - Operations runbook
-
-## Development
-
-```bash
-# Install dependencies
-pip install -r requirements.txt
-
-# Run tests
-python -m pytest tests/
-
-# Start the engine
-python src/core/botwave_engine.py
-```
-
-## License
-
-Proprietary - Botwave.ai
 
 ---
 
-**For support:** See [SETUP_GUIDE.md](docs/specs/SETUP_GUIDE.md) or contact Botwave support.
+## VIP Onboarding
+
+We don't just send login credentials. We onboard you properly:
+
+1. **System scan** — We analyze your machine (dry run, no changes)
+2. **Professional report** — HTML audit of files, disk, security
+3. **File organization** — Scattered files organized into `C:\Business\`
+4. **System cleanup** — Temp files, cache, startup optimization
+5. **Bot setup** — We configure it with YOUR pricing
+6. **Demo** — We show it working with your own trade
+7. **You approve everything** — Nothing changes without your OK
+
+**Takes 60-90 minutes. You keep the report and organized files even if you don't continue.**
+
+---
+
+## Project Structure
+
+```
+LyferGang.github.io/
+├── src/                   # Core platform code
+│   ├── core/             # Database, trade profiles
+│   ├── agents/           # AI agents
+│   ├── api/              # REST API
+│   └── reports/          # PDF generation
+├── tests/                # Test suite
+├── website/              # Landing pages, pricing
+├── dashboard/            # Web dashboard
+├── config/               # Configuration files
+├── docs/                 # Sales materials, pitch deck
+├── botwave-start.sh      # One-command startup
+├── botwave-overhaul.py   # VIP overhaul (cross-platform)
+├── botwave-overhaul.ps1  # VIP overhaul (Windows)
+└── README.md             # This file
+```
+
+---
+
+## Partner Program
+
+Know IT service providers or MSPs? Every contractor they refer earns **20% recurring commission**.
+
+- 10 Pro clients ($79/mo) = $158/mo passive income
+- 25 Pro clients = $395/mo passive income
+- 50 mixed clients = $1,000+/mo passive income
+
+Partners get:
+- Co-branded landing page
+- Demo environment access
+- Direct line to us
+- Marketing materials
+
+See `docs/Botwave_Partner_OnePager.pdf` for details.
+
+---
+
+## Why This Isn't Another "AI Scam"
+
+| Red Flag | Botwave Reality |
+|----------|-----------------|
+| "AI Empire" language | We say: "Answers phones. Sends quotes." |
+| Crypto/Telegram focus | SMS + Phone first. Telegram optional. |
+| $2,000/mo "enterprise" | $29–$149/mo. Real prices for real businesses. |
+| No working demo | We give you a demo number to text. |
+| Requires app download | Works on SMS. No app needed. |
+| Requires "training" | Works out of the box. |
+
+---
+
+## Next Steps
+
+**Option 1: Text the Demo**
+- We'll give you a number
+- Text it like a customer
+- See it actually work
+
+**Option 2: Book an Onboarding Call**
+- 60-90 minutes
+- We organize your files
+- We set up your bot
+- You decide after
+
+**Option 3: Partner Referral**
+- Know contractors?
+- Refer them, earn 20% recurring
+- 10 clients = $158/mo passive
+
+---
+
+## Contact
+
+**Email:** support@botwave.ai
+**Website:** botwave.ai
+
+---
+
+**Built by a plumber. For people like his dad.**
+
+Not trying to be a unicorn. Trying to help tradespeople keep more of what they earn.

@@ -1,0 +1,76 @@
+---
+- hosts: guarddog_hosts
+  become: true
+  vars:
+    install_dir: /opt/polyclaw
+    service_name: mesh_watchdog.service
+    local_bundle_path: /tmp/botwave_guarddog_bundle
+  tasks:
+    - name: Ensure polyclaw system user exists
+      user:
+        name: polyclaw
+        system: yes
+        shell: /usr/sbin/nologin
+        create_home: no
+
+    - name: Create install directory
+      file:
+        path: "{{ install_dir }}"
+        state: directory
+        owner: root
+        group: root
+        mode: '0750'
+
+    - name: Copy application files
+      copy:
+        src: "{{ local_bundle_path }}/"
+        dest: "{{ install_dir }}/"
+        owner: root
+        group: root
+        mode: '0750'
+      notify:
+        - Install venv & deps
+
+    - name: Copy systemd units
+      copy:
+        src: "{{ local_bundle_path }}/mesh_watchdog.service.unprivileged"
+        dest: /etc/systemd/system/mesh_watchdog.service
+        owner: root
+        group: root
+        mode: '0644'
+      notify:
+        - Reload systemd
+
+    - name: Copy tmpfiles.d
+      copy:
+        src: "{{ local_bundle_path }}/polyclaw.conf"
+        dest: /etc/tmpfiles.d/polyclaw.conf
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Create env file template (audit)
+      copy:
+        src: "{{ local_bundle_path }}/etc_default_mesh_watchdog.template"
+        dest: /etc/default/mesh_watchdog
+        owner: root
+        group: root
+        mode: '0600'
+
+  handlers:
+    - name: Reload systemd
+      command: systemctl daemon-reload
+
+    - name: Install venv & deps
+      block:
+        - name: Ensure python3-venv present (apt)
+          apt:
+            name: python3-venv
+            state: present
+          when: ansible_facts['pkg_mgr'] == 'apt'
+        - name: Create venv
+          command: /usr/bin/python3 -m venv /opt/polyclaw/venv
+          args:
+            creates: /opt/polyclaw/venv/bin/activate
+        - name: Install pip deps (requirements.txt must be in bundle)
+          command: /opt/polyclaw/venv/bin/pip install -r /opt/polyclaw/requirements.txt

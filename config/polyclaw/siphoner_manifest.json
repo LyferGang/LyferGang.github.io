@@ -1,0 +1,48 @@
+{
+  "name": "siphoner-enforcer",
+  "version": "1.0.0",
+  "author": "Principal Offensive Security Engineer",
+  "description": "Siphoner (Defensive analyzer) — consumes authorized OSINT/scan artifacts, correlates internally, and outputs a Master Blueprint for Purple‑Team validation. This module performs analysis only; active scanning/probing is NOT performed by this agent.",
+  "phases": [
+    {
+      "id": "phase-1-osint",
+      "name": "Automated Attack Surface Mapping (Analysis-only)",
+      "description": "Consume authorized OSINT outputs (Shodan, search engines, public catalogs) provided as JSON files. No active queries are performed by this module. Correlate public-facing service metadata and version strings to generate inventory candidates.",
+      "required_inputs": ["inputs/shodan.json (optional)", "inputs/osint_search.json (optional)"]
+    },
+    {
+      "id": "phase-2-resource-discovery",
+      "name": "Stealthy Resource Discovery (Passive/Log-based)",
+      "description": "Using pre-collected internal inventories (Tailscale/netflow/Nmap outputs), identify unmonitored egress points and unknown services. This is analysis of supplied data only; no probes are issued.",
+      "required_inputs": ["inputs/tailscale_inventory.json", "inputs/nmap_inventory.json (optional)", "inputs/netflow_summary.json (optional)"]
+    },
+    {
+      "id": "phase-3-defensive-integration",
+      "name": "Defensive Integration / Containment Check",
+      "description": "Verify presence of containment kill-switch file before any loud or manual testing. If the kill-switch (polyclaw_containment.lock) is not present, the module will refuse to run loud/manual test orchestration and will only output passive analysis.",
+      "required_inputs": []
+    }
+  ],
+  "controls": {
+    "enforce_authorization": true,
+    "authorization_token_file": "inputs/authorized.op",
+    "containment_lock_file": "/opt/polyclaw/.polyclaw_containment.lock",
+    "active_scanning": false,
+    "audit_log": "/var/log/polyclaw/siphoner_audit.log",
+    "output_blueprint": "/logs/recon/blueprint.json",
+    "operational_notes": [
+      "This module requires that any active scanning or probing be performed out-of-band by an authorized operator using approved tools and with explicit written authorization and a signed test plan.",
+      "Siphoner will not perform network probes, Shodan searches, or IDS-evasion techniques. It will analyze data you provide."
+    ]
+  },
+  "outputs": {
+    "blueprint": "/logs/recon/blueprint.json",
+    "report_short": "/logs/recon/summary.txt",
+    "audit_log": "/var/log/polyclaw/siphoner_audit.log"
+  },
+  "safety_requirements": {
+    "legal_and_consent": "Operator must confirm valid authorization and scope before any follow-up live tests.",
+    "no_evasion": "The agent will not implement timing randomization or evasion techniques.",
+    "data_source_policy": "Only analyze pre-approved, pre-collected artifacts. If artifacts are not present, the module will exit with instructions."
+  }
+}

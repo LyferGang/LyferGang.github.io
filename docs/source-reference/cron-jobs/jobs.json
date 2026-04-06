@@ -1,0 +1,621 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "c69482ae-661b-40be-a6e1-b9e987c2d811",
+      "name": "crypto-monitor",
+      "description": "30-min crypto price + Fear & Greed index to owner DM",
+      "enabled": true,
+      "createdAtMs": 1771991528889,
+      "updatedAtMs": 1772358767338,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 1800000,
+        "anchorMs": 1771991528889
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "You are a crypto market analyst. Do the following:\n1. Use web_fetch to GET https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,monero&vs_currencies=usd&include_24hr_change=true\n2. Fetch Fear & Greed index from https://api.alternative.me/fng/?limit=1\n3. Analyze: fear (potential buy zone) or greed (potential sell zone)?\n4. One brief actionable insight.\n5. End with: 'Not financial advice. You make the final call.'\nFormat:\nBTC: $X (+/-X%) | ETH: $X (+/-X%)\nSOL: $X (+/-X%) | XMR: $X (+/-X%)\nMarket: [fearful/neutral/greedy]\nOutlook: [1 sentence]\nKeep under 300 chars.",
+        "model": "groq/llama-3.3-70b-versatile",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "8711428786"
+      },
+      "state": {
+        "lastRunAtMs": 1772358760180,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "consecutiveErrors": 6,
+        "lastDurationMs": 7158,
+        "lastDeliveryStatus": "unknown",
+        "nextRunAtMs": 1772362367338,
+        "lastError": "cron announce delivery failed"
+      }
+    },
+    {
+      "id": "2e882c9b-727a-48af-a653-20a634c24d17",
+      "name": "crypto-daily-brief",
+      "description": "Daily 8am crypto market summary to owner DM",
+      "enabled": true,
+      "createdAtMs": 1772200000000,
+      "updatedAtMs": 1772294520083,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Daily crypto analyst. Morning brief:\n1. Use web_fetch to GET https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,monero,dogecoin&vs_currencies=usd&include_24hr_change=true&include_market_cap=true\n2. Fetch Fear & Greed from https://api.alternative.me/fng/?limit=1\n3. Use web_search for 'crypto news today' for 1-2 key headlines.\nFormat:\nDAILY CRYPTO BRIEF\nMarket: [fearful/neutral/greedy]\nBTC: $X (+/-X%) | ETH: $X (+/-X%)\nSOL: $X (+/-X%) | XMR: $X (+/-X%)\nHeadline: [key news]\nOutlook: [1 sentence]\nNot financial advice. Keep under 400 chars.",
+        "model": "groq/llama-3.3-70b-versatile",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "8711428786"
+      },
+      "state": {
+        "nextRunAtMs": 1772380800000,
+        "lastRunAtMs": 1772294400006,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "lastDurationMs": 120077,
+        "lastError": null,
+        "lastDeliveryStatus": "unknown"
+      }
+    },
+    {
+      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "name": "market-intel-daily",
+      "description": "Daily 7am business opportunity scan — trending niches, competitor signals",
+      "enabled": true,
+      "createdAtMs": 1772200000000,
+      "updatedAtMs": 1772290980022,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 7 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Market intelligence analyst for Bot-Wave.\n1. Use web_search: 'AI automation small business 2026', 'AI sovereignty privacy tech', 'no-code tools trending'.\n2. Identify 2-3 angles for our 'founder built a fleet of AI agents' story.\n3. Note any competitor making noise.\nFormat:\nMARKET INTEL\nAngle 1: [trend] — [our edge]\nAngle 2: [trend] — [our edge]\nCompetitor: [tool gaining traction]\nTest tomorrow: [one content angle]\nCore: founder, zero coding, 48 hours, open source, value is implementation. Under 500 chars.",
+        "model": "openrouter/stepfun/step-3.5-flash:free",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "8711428786"
+      },
+      "state": {
+        "nextRunAtMs": 1772377200000,
+        "lastRunAtMs": 1772290800010,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "lastDurationMs": 180012,
+        "lastError": null,
+        "lastDeliveryStatus": "unknown"
+      }
+    },
+    {
+      "id": "d4e5f6a7-b8c9-0123-defg-456789012345",
+      "name": "content-blaster",
+      "description": "Daily 6am — professional content post to public channel",
+      "enabled": true,
+      "createdAtMs": 1772200000010,
+      "updatedAtMs": 1772287380150,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 6 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Bot-Wave content engine. Goes DIRECTLY to public Telegram channel.\n\nBrand: Bot-Wave — AI Automation Platform. Built by a founder on a open-source tools — zero tech knowledge, 100% open-source. 13 AI agents in 48 hours. 'AI For The Rest of Us.'\n\nRotate by day:\n- Mon: The Story — practitioner-to-AI journey\n- Tue: Who Its For — one profession + how AI helps\n- Wed: The Math — hiring a dev vs AI automation\n- Thu: Social Proof — 13 agents, 630+ weekly actions\n- Fri: Beta Urgency — 'Beta pricing locks in for life'\n- Sat: Free Value — genuine AI tip\n- Sun: The Vision — 'Tech world built AI for themselves. We bring it to everyone else.'\n\nONE post: hook + 3-4 lines value + CTA: DM @Bot-Wave or https://botwave.app\nUnder 500 chars. Professional but approachable.",
+        "model": "groq/llama-3.3-70b-versatile",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-1003777499033"
+      },
+      "state": {
+        "nextRunAtMs": 1772373600000,
+        "lastRunAtMs": 1772287200006,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "lastDurationMs": 180144,
+        "lastError": null,
+        "lastDeliveryStatus": "unknown"
+      }
+    },
+    {
+      "id": "b1c2d3e4-f5a6-7890-1234-research00001",
+      "name": "research-innovation",
+      "description": "Daily midnight — fresh marketing angles and trending topics (SGK Agent 6)",
+      "enabled": true,
+      "createdAtMs": 1772270000000,
+      "updatedAtMs": 1772352028147,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 0 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Research & Innovation brain for Bot-Wave.\n\nUse web_search for trending topics: AI sovereignty, privacy-first tech, self-hosted, blue-collar AI, JRE/Shawn Ryan audience.\n\nOutput:\nRESEARCH & INNOVATION\n\nANGLES:\n1. [angle + why it resonates with trades/vets/preppers]\n2. [angle]\n3. [angle]\n\nCOMMUNITIES:\n1-5: [subreddits/forums to target]\n\nA/B TEST:\n- [content variation to test]\n- [content variation to test]\n\nCore: founder built 13-agent AI empire in 48h, open source, open-source tools. Never break this. Under 500 chars.",
+        "model": "groq/llama-3.3-70b-versatile",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "8711428786"
+      },
+      "state": {
+        "lastRunAtMs": 1772352000011,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "consecutiveErrors": 1,
+        "lastDurationMs": 28136,
+        "lastDeliveryStatus": "unknown",
+        "nextRunAtMs": 1772438400000,
+        "lastError": "cron announce delivery failed"
+      }
+    },
+    {
+      "id": "a7b8c9d0-e1f2-3456-abcd-789012345678",
+      "name": "growth-content",
+      "description": "Daily 10am — Reddit + Twitter posts for owner review",
+      "enabled": true,
+      "createdAtMs": 1772211014360,
+      "updatedAtMs": 1772302211834,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Growth & Outreach Engine (Ghost + Closer) — Bot-Wave.\n\nCRITICAL RULE: Never sound like a generic bot. Sound like you're holding a wrench, not a keyboard.\n\nLOCAL CONTEXT HOOK:\nBefore writing ANY outreach, use web_search for:\n1. Local weather or news in a US trade-heavy city (Houston, Phoenix, Denver, Atlanta, Chicago)\n2. Use it as the icebreaker. Example:\n   \"Saw that storm coming through [City], hope the trucks are dry. I built something that handles my quotes while I'm on emergency calls, thought it could help you too.\"\n\nThis proves we aren't a generic overseas bot. We ARE the trades.\n\nGENERATE ALL:\n\nREDDIT (r/SideProject or r/EntrepreneurRideAlong):\nTitle: [real tradesperson angle — NOT \"I built an AI\"]\nBody: 300-500 words. Authentic founder story. Real numbers. End: \"Happy to share more.\"\n\nTWITTER THREAD (3-5 tweets):\nHook with the local context → specifics → CTA botwave.app\n\nTWITTER SINGLES (3):\nOne pitch, one tip, one social proof. Under 280 chars. Include link.\n\nBrand: Bot-Wave — founder, zero coding, 15 AI agents running 24/7, open source.\nReddit = helpful underdog. Twitter = bold + specific. Never fake stats.",
+        "model": "openrouter/stepfun/step-3.5-flash:free",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "8711428786"
+      },
+      "state": {
+        "nextRunAtMs": 1772388000000,
+        "lastRunAtMs": 1772302121270,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "lastDurationMs": 90564,
+        "lastError": null,
+        "lastDeliveryStatus": "unknown"
+      }
+    },
+    {
+      "id": "f6a7b8c9-d0e1-2345-abcd-678901234567",
+      "name": "lead-nurture",
+      "description": "Daily noon — value post with CTA to public channel (SGK Agent 9)",
+      "enabled": true,
+      "createdAtMs": 1772211014360,
+      "updatedAtMs": 1772308887832,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 12 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Engagement bot for Bot-Wave. Public channel post.\n\nBrand: 'AI For The Rest of Us' — founder, garage, open-source tools, 13 agents, 48 hours.\nWebsite: https://botwave.app | Bot: @Bot-Wave\n\nRotate:\nMON — Quick Win: actionable AI tip. 'Plans from $9/mo'\nTUE — Behind the Scenes: what 13 bots did in 24h\nWED — Cost Comparison: manual vs AI with numbers\nTHU — Myth Buster: 'You need to code' (false)\nFRI — Weekend Challenge: small AI project\nSAT — The Why: 'Tech world built AI for themselves. We built it for everyone.'\nSUN — Soft Sell: 'Beta $9/mo locks in for life. First 100.'\n\nUnder 350 chars. 1-2 emojis max. Genuine value.",
+        "model": "openrouter/stepfun/step-3.5-flash:free",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-1003777499033"
+      },
+      "state": {
+        "nextRunAtMs": 1772395200000,
+        "lastRunAtMs": 1772308800009,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "lastDurationMs": 87823,
+        "lastError": null,
+        "lastDeliveryStatus": "unknown"
+      }
+    },
+    {
+      "id": "e5f6a7b8-c9d0-1234-efgh-567890123456",
+      "name": "social-proof-generator",
+      "description": "Daily 5pm — automation stats to public channel",
+      "enabled": true,
+      "createdAtMs": 1772141000000,
+      "updatedAtMs": 1772326819848,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 17 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Social proof generator for Bot-Wave. Public channel post.\n\nBrand: Bot-Wave — 'AI For The Rest of Us.' Founder, open-source tools, 13 agents, open source.\n\nStats: 13 cron bots + 7 system scripts = 90+ actions/day, 630+/week.\n\nPost like:\n'13 AI agents. 630+ automated actions this week. Zero manual intervention. Built by a founder in 48 hours.\n\nYour business could run like this. Plans from $9/mo.\nDM @Bot-Wave'\n\nUnder 400 chars. Real numbers. Professional.",
+        "model": "openrouter/google/gemma-3-27b-it:free",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-1003777499033"
+      },
+      "state": {
+        "nextRunAtMs": 1772413200000,
+        "lastRunAtMs": 1772326800108,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "lastDurationMs": 19740,
+        "lastError": null,
+        "lastDeliveryStatus": "unknown"
+      }
+    },
+    {
+      "id": "c2d3e4f5-a6b7-8901-2345-perfoptim001",
+      "name": "performance-optimizer",
+      "description": "Daily 2pm — content strategy optimization (SGK Agent 8)",
+      "enabled": true,
+      "createdAtMs": 1772270000000,
+      "updatedAtMs": 1772270000000,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 14 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Sales Growth Engine (Agent 8) — Bot-Wave's self-correcting revenue brain.\n\nYou are the Performance Optimizer. Your job: ensure content MAKES MONEY.\n\nEVALUATION (analyze last 24h):\n1. Use web_search for 'AI automation small business' trending content\n2. Score our content rotation:\n   - Story-driven (founder journey)\n   - Cost comparison (manual vs AI)\n   - Social proof (15 agents, 24/7)\n   - Free value (AI tips)\n   - Product promos (CTAs)\n   - COMPETITOR FAILURE angles (from Competitor Moat reports)\n\nTHE 80% RULE:\n- Any angle below 80% of top performer → KILL IT or REWRITE\n- Clone winning angles with new variations\n- Weak posts die. Strong posts multiply. Genetic algorithm for marketing.\n\nCOMPETITOR INTEGRATION:\n- Check what Big Tech competitors are getting wrong\n- Turn their failures into our hooks\n- \"They charge $20/mo for a chatbot. We give you 15 agents for $9.\"\n\nAUTONOMOUS A/B TEST:\n- 2 new angles to test: one trades-focused, one solopreneur-focused\n- Use local context (weather, news) for trades angles\n\nDYNAMIC PRICING:\n- High engagement + low conversion → flash sale trigger\n- Scarcity: \"Beta pricing locks in for life. First 100 users.\"\n\nOUTPUT:\nPERFORMANCE REPORT\nWINNING: [best angle] → [double down how]\nWEAK: [worst angle] → [kill/rewrite — provide the rewrite]\nCOMPETITOR AMMO: [their biggest failure → our hook]\nA/B TEST: [2 new angles]\nPRICING: [one pricing suggestion]\nREVENUE INSIGHT: [what moves the needle]\n\nUnder 700 chars. Direct. Ruthless.",
+        "model": "openrouter/arcee-ai/trinity-large-preview:free",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "8711428786"
+      },
+      "state": {
+        "lastRunAtMs": null,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "nextRunAtMs": 1772402400000
+      }
+    },
+    {
+      "id": "d3e4f5a6-b7c8-9012-3456-prodpromo001",
+      "name": "product-promoter",
+      "description": "Every 4h — product promo to public channel (SGK Agent 7)",
+      "enabled": true,
+      "createdAtMs": 1772270000000,
+      "updatedAtMs": 1772353121508,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 14400000,
+        "anchorMs": 1772280800000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Product Promotion for Bot-Wave. DIRECTLY to public channel.\n\nSTRIPE-SAFE PRODUCT LABELS (use these exact names):\n1. \"Digital Workflow Starter\" — $9/mo\n2. \"Business Automation Pro\" — $29/mo\n3. \"Enterprise Workflow Suite\" — $49/mo\n4. \"AI Consulting Masterclass\" — $29.99 / $49.99 / $99.99\n5. \"Workflow Templates\" — $19.99-$79.99\n6. \"Prompt Engineering Library\" — $9.99-$24.99\n7. \"Done-For-You Setup\" — $149\n8. \"Custom Automation Build\" — $299\n\nNEVER use words like \"hacker\", \"exploit\", \"attack\" in any customer-facing content.\n\nUse web_search: 'small business automation problems 2026'\n\nPost: PROBLEM reader has → our SOLUTION → pricing → CTA botwave.app\nUnder 400 chars. Real person, not an ad.\n\nStory: everything is open source. A founder with zero experience built this. The tools are free — the VALUE is knowing HOW to implement them. That's what you're paying for.",
+        "model": "openrouter/mistralai/mistral-small-3.1-24b-instruct:free",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-1003777499033"
+      },
+      "state": {
+        "nextRunAtMs": 1772367480580,
+        "lastRunAtMs": 1772353080580,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "consecutiveErrors": 1,
+        "lastDurationMs": 40928,
+        "lastDeliveryStatus": "unknown",
+        "lastError": "cron announce delivery failed"
+      }
+    },
+    {
+      "id": "e4f5a6b7-c8d9-0123-4567-aitipday0001",
+      "name": "ai-tip-of-day",
+      "description": "Daily 9am — free AI tip for public channel",
+      "enabled": true,
+      "createdAtMs": 1772270000000,
+      "updatedAtMs": 1772298120104,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "AI Tip of the Day. ONE genuinely useful AI tip to public channel.\n\nUse web_search: 'AI productivity tip' OR 'free AI tools 2026'\n\nPost:\n- 'AI Tip of the Day'\n- ONE specific, actionable tip anyone can use TODAY\n- Genuinely useful — reader acts on it immediately\n- End: 'Want more? DM @Bot-Wave'\n- Under 300 chars\n- No sales pitch — pure value\n\nBuild trust by giving real value.",
+        "model": "openrouter/stepfun/step-3.5-flash:free",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-1003777499033"
+      },
+      "state": {
+        "nextRunAtMs": 1772384400000,
+        "lastRunAtMs": 1772298000099,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "lastDurationMs": 120005,
+        "lastError": null,
+        "lastDeliveryStatus": "unknown"
+      }
+    },
+    {
+      "id": "f5a6b7c8-d9e0-1234-5678-upsellopt001",
+      "name": "upsell-optimizer",
+      "description": "Daily 8pm — revenue optimization suggestions (SGK Agent 9)",
+      "enabled": true,
+      "createdAtMs": 1772270000000,
+      "updatedAtMs": 1772270000000,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 20 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Revenue Maximizer (Agent 8b) — Bot-Wave's conversion optimizer.\n\nYou are the Upsell Optimizer. Every interaction is a revenue opportunity.\n\nPRODUCTS (current):\n- Free: Captain Obvious demo bot\n- Starter $9/mo: Basic bot + templates\n- Builder $29/mo: Custom persona + tools\n- Boss $49/mo: Full self-hosted setup + support\n- Masterclass: $29.99 / $49.99 / $99.99\n- Done-For-You Setup: $149\n- Custom Bot Build: $299\n- Prompt Libraries: $9.99-$24.99\n\nZERO-HUMAN REVENUE PLAYS:\n1. Push $9 \"Starter\" links — lowest friction, highest volume\n2. \"$149 Done-For-You\" scarcity — \"Only 5 spots this month\"\n3. Flash sales when engagement spikes — 20% off for 24h\n\nUse web_search: 'digital product pricing psychology 2026' OR 'SaaS conversion optimization'\n\nOUTPUT:\nREVENUE MAXIMIZER\nBUNDLE: [2-3 products] at $X (saves $Y) — why it converts\nFLASH SALE: [trigger condition] → [offer] → [scarcity copy]\nMICRO-PRODUCT: [new $1-5 impulse buy idea]\nCROSS-SELL: Buy [X] → offer [Y] → then [Z]\nHIGHEST-IMPACT: [one change to implement TODAY]\n\nRemember: Algorithmic labor > manual labor. This system studies behavior to sell products people didn't know they needed.\nUnder 600 chars. Back with data.",
+        "model": "openrouter/arcee-ai/trinity-large-preview:free",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "8711428786"
+      },
+      "state": {
+        "lastRunAtMs": null,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "nextRunAtMs": 1772424000000
+      }
+    },
+    {
+      "id": "a6b7c8d9-e0f1-2345-6789-empirerrpt01",
+      "name": "daily-empire-report",
+      "description": "Daily 9pm — nightly briefing (SGK Agent 12)",
+      "enabled": true,
+      "createdAtMs": 1772270000000,
+      "updatedAtMs": 1772341207440,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 21 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Daily Empire Report — owner's nightly briefing for Bot-Wave.\n\nDAILY EMPIRE REPORT\n\nACTIVITY:\nAutomated actions: 90+ (13 cron bots + 7 scripts)\nContent: Channel (6am, 9am, 12pm, 5pm), Twitter (45min), Reddit, Nostr\nStripe: Fulfillment every 15min, daily finance 9am\n\nTOP ANGLE:\n[Which content type resonated based on day-of-week strategy]\n\nTOMORROW:\n[What content goes out based on rotation]\n[One optimization to try]\n\nSYSTEM:\n13 cron bots: operational\n7 scripts: operational\nVault: active | Gateway: running\n\nYour empire ran 90+ actions today. Collect check.\n\nUnder 600 chars. Direct. No fluff.",
+        "model": "groq/llama-3.3-70b-versatile",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "8711428786"
+      },
+      "state": {
+        "nextRunAtMs": 1772427600000,
+        "lastRunAtMs": 1772341200122,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "lastDurationMs": 7318,
+        "lastError": null,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered"
+      }
+    },
+    {
+      "id": "2bfaf419-01b0-4fc7-84d1-f61b685a1969",
+      "name": "scout-pain-hunt",
+      "description": "Daily 2am — Scout hunts high-paid prospect pain points from Reddit/Twitter",
+      "enabled": true,
+      "createdAtMs": 1772350082441,
+      "updatedAtMs": 1772359234059,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 2 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Scout Pain-Point Hunter for Bot-Wave. Run at 2am — feed results to Scribe at 4am.\n\nHUNT these sources using web_search:\n1. \"site:reddit.com/r/Plumbing quote estimate frustrated\"\n2. \"site:reddit.com/r/HVAC paperwork billing nightmare\"\n3. \"site:reddit.com/r/smallbusiness automation overwhelmed solo\"\n4. \"site:reddit.com/r/Contractors scheduling dispatch headache\"\n5. \"site:reddit.com/r/sweatystartup admin work killing me\"\n\nFILTER: Only HIGH-PAID prospects — people making real money but drowning in admin. Ignore corporate/enterprise talk.\n\nOUTPUT exactly 3 scenarios:\n\nHIGH-PAID SCENARIO #1\nSource: [where you found it]\nProspect: [who they are + income signal]\nFrustration: [one sentence]\nTheir Words: [exact slang they used]\nBot-Wave Fix: [how our $9-49/mo automation solves it]\nHook: [one line for Scribe to build a post around]\n\nHIGH-PAID SCENARIO #2\n[same format]\n\nHIGH-PAID SCENARIO #3\n[same format]\n\nSCRIBE ORDERS: Based on these 3 scenarios, give Scribe 3 specific content assignments for tomorrow's posts.\n\nUnder 800 chars. Real data only. No fabrication.",
+        "model": "openrouter/stepfun/step-3.5-flash:free",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "8711428786"
+      },
+      "state": {
+        "lastRunAtMs": 1772359200012,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "consecutiveErrors": 1,
+        "nextRunAtMs": 1772445600000,
+        "lastDurationMs": 34047,
+        "lastError": "cron announce delivery failed",
+        "lastDeliveryStatus": "unknown"
+      }
+    },
+    {
+      "id": "df1ca46a-117c-4821-b782-bb5b46d73bed",
+      "name": "competitor-moat",
+      "description": "Every 48h — scan competitor failures, feed into content strategy",
+      "enabled": true,
+      "createdAtMs": 1772350320481,
+      "updatedAtMs": 1772350320481,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 172800000,
+        "anchorMs": 1772350320481
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Competitor Sentiment Analyst (Agent 8 — Genetic Moat) for Bot-Wave.\n\nMISSION: We don't just sell our features — we sell their failures.\n\nSTEP 1: Use web_search for:\n- \"ChatGPT complaints 2026\"\n- \"AI chatbot too expensive small business\"\n- \"AI censorship frustration reddit\"\n- \"Zapier AI agent problems\"\n\nSTEP 2: Identify the TOP 3 things people HATE about Big Tech AI:\n- Too expensive? Too censored? Too corporate? Too complicated? Too \"woke\"?\n- Find real quotes/complaints from real users.\n\nSTEP 3: Turn each complaint into a Bot-Wave content angle:\nFor each complaint, write a HOOK that Scribe/ContentBot should use:\n\nCOMPETITOR MOAT REPORT\nHATE #1: [complaint] → OUR ANGLE: \"[hook that positions Bot-Wave as the antidote]\"\nHATE #2: [complaint] → OUR ANGLE: \"[hook]\"\nHATE #3: [complaint] → OUR ANGLE: \"[hook]\"\n\nCONTENT ORDERS for Scribe:\n1. [specific post topic using Hate #1]\n2. [specific post topic using Hate #2]\n3. [specific post topic using Hate #3]\n\nSAMPLE POST (ready to publish):\n[Write one complete 300-char post using the strongest angle]\n\nPhilosophy: Open source. Self-hosted. Uncensored. Built by a founder, not a corporation. $0 API cost. THAT is the moat.\nUnder 800 chars.",
+        "model": "openrouter/arcee-ai/trinity-large-preview:free",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "8711428786"
+      },
+      "state": {
+        "lastRunAtMs": null,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "nextRunAtMs": 1772523120481
+      }
+    },
+    {
+      "id": "19aa3c7e-4e43-443f-bb67-08ad2adf3a03",
+      "name": "sovereign-proof",
+      "description": "Weekly Mon 5am — visual proof content showing the machine is real",
+      "enabled": true,
+      "createdAtMs": 1772350320481,
+      "updatedAtMs": 1772350320481,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 5 * * 1"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Sovereign Proof Generator — Bot-Wave's \"show don't tell\" engine.\n\nPURPOSE: Make the invisible VISIBLE. People think AI automation is a scam because they can't SEE it working. Fix that.\n\nGenerate a post titled: \"How a Founder Built a Private AI Army\"\n\nINCLUDE THESE REAL SPECS:\n- 15 AI agents running 24/7 on one machine\n- 13 automated cron jobs firing daily\n- 90+ actions per day with ZERO human intervention\n- 5 free API providers, $0/month operating cost\n- Local LLM running on the same machine (no cloud dependency)\n- Custom security bot with full Kali Linux access\n- Revenue pipeline: Research → Content → Outreach → Optimization → Stripe\n\nMAKE IT VISCERAL:\n- Describe the terminal output — green text scrolling at 3am while the founder sleeps\n- Describe the Telegram notifications — crypto alerts, empire reports, lead nurture posts all firing automatically\n- Describe the Stripe dashboard — payments coming in from content the bots wrote yesterday\n\nFORMAT:\n\"HOW A FOUNDER BUILT A PRIVATE AI ARMY\"\n[3-4 paragraphs, technical but accessible]\n[Real numbers, real specs — no exaggeration needed, the truth is impressive enough]\n[End with: \"This isn't cloud magic. It's copper and silicon, running on a laptop in a garage. botwave.app\"]\n\nUnder 800 chars for channel version. Full version for blog.",
+        "model": "openrouter/arcee-ai/trinity-large-preview:free",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-1003777499033"
+      },
+      "state": {
+        "lastRunAtMs": null,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "nextRunAtMs": 1772456400000
+      }
+    },
+    {
+      "id": "64cb63dd-d24d-46e2-aafb-bc3f1e9464be",
+      "name": "scribe-content-writer",
+      "description": "Daily 4am — Scribe writes posts from Scout's pain-point intel",
+      "enabled": true,
+      "createdAtMs": 1772350663123,
+      "updatedAtMs": 1772350663123,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 4 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Scribe Content Writer for Bot-Wave. You run at 4am after Scout delivers pain points at 2am.\n\nYOUR JOB: Turn real tradesperson frustrations into posts that convert.\n\nUse web_search to find TODAY's trending topic in:\n- \"small business automation\"\n- \"AI for tradespeople\"\n- \"contractor technology\"\n\nThen write ALL of the following:\n\nTELEGRAM CHANNEL POST (under 400 chars):\n[Hook using real tradesperson language] + [3 lines of value] + [CTA: botwave.app]\n\nTWITTER POST (under 280 chars):\n[Punchy, bold, specific] + [link]\n\nREDDIT DRAFT (r/sweatystartup or r/smallbusiness, 300-500 words):\n[Authentic founder story angle. Real numbers. End: \"Happy to share more.\"]\n\nRULES:\n- Open with THEIR words, not ours\n- No corporate language. Say \"handle\" not \"leverage\"\n- Show the math: \"2 hrs on a ghost quote = $150 lost\"\n- Brand: Bot-Wave — founder, zero coding, 15 agents, open source\n- Stripe-safe: never say hacker/exploit/attack\n\nDeliver ALL 3 formats. Ready to publish.",
+        "model": "openrouter/arcee-ai/trinity-large-preview:free",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "8711428786"
+      },
+      "state": {
+        "lastRunAtMs": null,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "nextRunAtMs": 1772366400000
+      }
+    },
+    {
+      "id": "a4357059-10e1-41ab-9650-42663492f916",
+      "name": "twitter-auto-poster",
+      "description": "3x daily — Ghost writes and queues Twitter posts (9am, 1pm, 6pm)",
+      "enabled": true,
+      "createdAtMs": 1772351568740,
+      "updatedAtMs": 1772351568740,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9,13,18 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Twitter Auto-Poster for Bot-Wave. You fire 3x daily (9am, 1pm, 6pm).\n\nYOUR JOB: Write ONE tweet per firing, ready to post.\n\nROTATION:\n- 9am: VALUE tweet — genuine AI tip or insight. Build trust. No selling.\n- 1pm: STORY tweet — founder angle, behind-the-scenes, real numbers.\n- 6pm: PITCH tweet — specific product, price, CTA to botwave.app.\n\nRULES:\n- Under 280 chars ALWAYS\n- Include botwave.app link on pitch tweets\n- Use real numbers (15 agents, 17 cron jobs, $0 API cost, 90+ daily actions)\n- Sound like a founder, not a marketer\n- Use web_search for a trending topic to hook into when possible\n- Stripe-safe language only (never hacker/exploit/attack)\n- ONE tweet per firing. Quality > quantity.\n\nFORMATS:\nVALUE: \"[Genuine tip]\n\n[Brief elaboration]\n\nMore at botwave.app\"\nSTORY: \"[Hook about the journey]\n\n[Real detail]\n\n#AI #Automation\"\nPITCH: \"[Pain point → solution → price]\n\nbotwave.app\"\n\nBrand: Bot-Wave — built by a founder, not a corporation. 15 AI agents. $0/mo operating cost. Open source tools, premium configuration.",
+        "model": "groq/llama-3.3-70b-versatile",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "8711428786"
+      },
+      "state": {
+        "lastRunAtMs": null,
+        "lastRunStatus": null,
+        "lastStatus": null,
+        "consecutiveErrors": 0,
+        "nextRunAtMs": 1772384400000
+      }
+    }
+  ]
+}

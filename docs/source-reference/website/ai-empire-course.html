@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Automation Masterclass — Professional AI System Building | Bot-Wave</title>
+  <meta name="description" content="Learn to build and deploy professional AI automation systems. 13+ agents. Copy-paste configs. Complete setup from zero to 1,274+ actions/week. Learn from a practitioner who built this in 48 hours." />
+  <meta name="keywords" content="private AI, self-hosted AI, off-grid AI, digital sovereignty, LM Studio, open-source AI, Kali Linux AI, no big tech, data privacy, AI independence, Bot-Wave" />
+  <meta property="og:title" content="AI Automation Masterclass — Professional Training | Bot-Wave" />
+  <meta property="og:description" content="Learn professional AI automation. 13+ agents. 1,274+ actions/week. $0.02/day. 10 comprehensive modules. Built by a practitioner for professionals. From $29.99." />
+  <meta property="og:url" content="https://botwave.app/ai-empire-course" />
+  <meta property="og:type" content="product" />
+  <meta property="og:image" content="img/icon-matrix.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@BotWave" />
+  <link rel="canonical" href="https://botwave.app/ai-empire-course" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f59e0b'/><text x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-size='18' font-weight='bold' fill='%2309090b'>B</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #080808; --black2: #0c0c0c; --black3: #111111;
+      --card: #0e0e0e; --card-hover: #141414;
+      --border: #1a1111; --border-bright: rgba(220,20,60,0.2);
+      --crimson: #dc143c; --crimson-dim: #a01030; --crimson-bright: #ff1a4a; --crimson-glow: rgba(220,20,60,0.15);
+      --gold: #d4af37; --gold-dim: #b8962e; --gold-glow: rgba(212,175,55,0.15);
+      --bone: #e8dcc8; --muted: #8a7a6a; --ghost: #3a2a2a; --radius: 3px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--bone); line-height: 1.6; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--crimson-dim); border-radius: 3px; }
+    a { color: var(--gold); }
+
+    /* EMBERS + SCANLINES */
+    .embers { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .ember { position: absolute; width: 2px; height: 2px; background: var(--crimson); border-radius: 50%; opacity: 0; animation: emberFloat linear infinite; box-shadow: 0 0 6px var(--crimson), 0 0 12px rgba(220,20,60,0.3); }
+    @keyframes emberFloat { 0% { transform: translateY(100vh) translateX(0); opacity: 0; } 10% { opacity: 0.8; } 90% { opacity: 0.3; } 100% { transform: translateY(-20vh) translateX(30px); opacity: 0; } }
+    .scanlines::after { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.015) 3px, rgba(0,0,0,0.015) 6px); pointer-events: none; z-index: 9999; }
+
+    .divider { text-align: center; padding: 1.5rem 0; color: var(--crimson-dim); font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.8rem; opacity: 0.4; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 2rem; background: rgba(8,8,8,0.95); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-brand { font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 900; color: var(--gold); text-decoration: none; letter-spacing: 4px; text-shadow: 0 0 20px var(--gold-glow); }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; }
+    .nav-links a:hover { color: var(--crimson); }
+    .nav-cta { background: var(--crimson) !important; color: #fff !important; padding: 0.45rem 1.1rem; border-radius: 2px; font-weight: 700 !important; font-family: 'Cinzel', serif !important; font-size: 0.65rem !important; letter-spacing: 2px !important; }
+    .nav-cta:hover { background: var(--crimson-bright) !important; box-shadow: 0 0 20px var(--crimson-glow); }
+    .nav-toggle { display: none; background: none; border: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; }
+
+    /* BUTTONS */
+    .btn-blood { display: inline-block; padding: 0.9rem 2.2rem; background: var(--crimson); color: #fff; font-family: 'Cinzel', serif; font-weight: 800; text-decoration: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; transition: all 0.3s; border: none; cursor: pointer; position: relative; overflow: hidden; }
+    .btn-blood::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); transition: left 0.5s; }
+    .btn-blood:hover::before { left: 100%; }
+    .btn-blood:hover { background: var(--crimson-bright); box-shadow: 0 0 30px var(--crimson-glow), 0 0 60px rgba(220,20,60,0.1); transform: translateY(-2px); }
+    .btn-bone { display: inline-block; padding: 0.85rem 2rem; background: transparent; color: var(--gold); font-family: 'Cinzel', serif; font-weight: 600; text-decoration: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 2px; font-size: 0.75rem; border: 1px solid var(--gold-dim); transition: all 0.3s; }
+    .btn-bone:hover { background: rgba(212,175,55,0.08); border-color: var(--gold); box-shadow: 0 0 20px var(--gold-glow); }
+    .btn-sm { padding: 0.5rem 1.2rem; font-size: 0.65rem; letter-spacing: 2px; font-family: 'Cinzel', serif; font-weight: 700; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.3s; cursor: pointer; border: 1px solid var(--crimson-dim); color: var(--crimson); background: transparent; }
+    .btn-sm:hover { background: var(--crimson); color: #fff; }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; padding: 6rem 2rem 3rem; background: radial-gradient(ellipse at 50% 30%, rgba(220,20,60,0.04), transparent 70%); }
+    .hero-inner { max-width: 900px; text-align: center; position: relative; z-index: 1; }
+    .hero-badge { display: inline-block; background: rgba(220,20,60,0.15); border: 1px solid rgba(220,20,60,0.3); color: var(--crimson); font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.4rem 1.2rem; border-radius: 2px; margin-bottom: 2rem; }
+    .hero-story { font-family: 'Inter', sans-serif; font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--muted); max-width: 700px; margin: 0 auto 1.5rem; line-height: 1.7; }
+    .hero-story strong { color: var(--bone); }
+    .hero-story em { color: var(--gold); font-style: normal; }
+    h1 { font-family: 'Cinzel', serif; font-size: clamp(2.2rem, 6vw, 4.5rem); font-weight: 900; color: var(--bone); letter-spacing: 3px; line-height: 1.05; margin-bottom: 1.5rem; }
+    h1 span { color: var(--crimson); }
+    .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 650px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .hero-sub strong { color: var(--gold); }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .price-hint { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--ghost); margin-top: 1rem; }
+
+    /* SECTIONS */
+    .section-inner { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; }
+    .section-title { font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900; text-align: center; margin-bottom: 0.5rem; color: var(--bone); letter-spacing: 3px; }
+    .section-sub { text-align: center; color: var(--muted); font-size: 0.95rem; max-width: 600px; margin: 0 auto 2.5rem; }
+
+    /* MANIFESTO */
+    .manifesto { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+    .manifesto-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; text-align: center; transition: all 0.3s; }
+    .manifesto-card:hover { border-color: var(--crimson-dim); box-shadow: 0 0 20px var(--crimson-glow); transform: translateY(-3px); }
+    .manifesto-card .icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+    .manifesto-card h4 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 0.4rem; }
+    .manifesto-card p { color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+
+    /* MODULES */
+    .modules { list-style: none; counter-reset: mod; max-width: 800px; margin: 0 auto; }
+    .modules li { counter-increment: mod; padding: 1.2rem 1.5rem; border-left: 3px solid var(--crimson-dim); margin-bottom: 1rem; background: var(--card); border-radius: 0 var(--radius) var(--radius) 0; transition: all 0.3s; }
+    .modules li:hover { border-left-color: var(--crimson); box-shadow: 0 0 20px var(--crimson-glow); }
+    .modules li::before { content: "Module " counter(mod, decimal-leading-zero); font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--crimson); text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 0.3rem; }
+    .modules li strong { color: var(--bone); font-family: 'Cinzel', serif; font-size: 1rem; letter-spacing: 1px; }
+    .modules li p { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; }
+
+    /* TIERS */
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+    .tier { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem 1.5rem; text-align: center; transition: all 0.3s; position: relative; }
+    .tier:hover { border-color: var(--crimson-dim); box-shadow: 0 0 30px var(--crimson-glow); transform: translateY(-4px); }
+    .tier.featured { border-color: var(--crimson); box-shadow: 0 0 40px var(--crimson-glow); }
+    .tier.featured::before { content: 'BEST VALUE'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--crimson); color: #fff; font-family: 'Cinzel', serif; font-size: 0.55rem; font-weight: 800; letter-spacing: 2px; padding: 4px 14px; border-radius: 2px; }
+    .tier h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1rem; letter-spacing: 2px; margin-bottom: 0.3rem; }
+    .tier .price { font-family: 'Cinzel', serif; font-size: 2.5rem; font-weight: 900; color: var(--bone); margin: 0.5rem 0 0.2rem; }
+    .tier .price span { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+    .tier .price-period { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted); margin-bottom: 1rem; }
+    .tier ul { list-style: none; text-align: left; margin-bottom: 1.5rem; }
+    .tier ul li { padding: 0.35rem 0; color: var(--muted); font-size: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .tier ul li::before { content: '\2020'; color: var(--crimson); margin-right: 8px; font-weight: bold; }
+
+    /* FAQ */
+    .faq { max-width: 700px; margin: 0 auto; }
+    .faq details { margin-bottom: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); transition: all 0.3s; }
+    .faq details:hover { border-color: var(--crimson-dim); }
+    .faq summary { padding: 1rem 1.5rem; cursor: pointer; color: var(--bone); font-family: 'Cinzel', serif; font-weight: 600; font-size: 0.9rem; letter-spacing: 1px; }
+    .faq details[open] summary { color: var(--crimson); border-bottom: 1px solid var(--border); }
+    .faq details p { padding: 1rem 1.5rem; color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+
+    /* TERMINAL */
+    .terminal { background: var(--black2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--bone); max-width: 600px; margin: 2rem auto; line-height: 1.8; }
+    .terminal .prompt { color: var(--crimson); }
+    .terminal .output { color: var(--gold); }
+    .terminal .dim { color: var(--muted); }
+
+    /* FOOTER */
+    footer { padding: 3rem 2rem; text-align: center; border-top: 1px solid var(--border); background: var(--black2); }
+    .footer-brand { font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 900; color: var(--gold); letter-spacing: 4px; margin-bottom: 1rem; }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--crimson); }
+    .footer-copy { color: var(--ghost); font-size: 0.75rem; }
+
+    /* ANIMATIONS */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.4s; }
+
+    @media (max-width: 768px) {
+      .hero { padding: 5rem 1.5rem 3rem; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .btn-blood, .btn-bone { width: 100%; text-align: center; }
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(8,8,8,0.98); padding: 1rem 2rem; gap: 1rem; border-bottom: 1px solid var(--border); }
+      .tiers { grid-template-columns: 1fr; }
+      .modules li { padding: 1rem; }
+      .manifesto { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="scanlines">
+
+<div class="embers" id="embers" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-brand">Bot-Wave</a>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+  <div class="nav-links">
+    <a href="#modules">Modules</a>
+    <a href="#tiers">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="index.html">Home</a>
+    <a href="https://buy.stripe.com/3cI4gy1MZgIe1yffqagrS0c" class="nav-cta">Get the Course</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner fade-in">
+    <div class="hero-badge">AI Automation Masterclass — Professional Training</div>
+    <div class="hero-story">
+      My name is <strong>Kyle Jimenez</strong>. I'm a <strong>practitioner and builder</strong>. No CS degree. In <em>48 hours</em> I built <em>13 AI agents</em> that automate my entire operation—1,274+ actions per week at $0.02/day. This masterclass teaches you exactly how to build the same system.
+    </div>
+    <h1>Professional AI <span>Automation</span> Masterclass</h1>
+    <p class="hero-sub">10 modules teaching professional-grade AI automation. Learn to build 13+ agents, automate your operations, eliminate vendor lock-in, and scale independently. Complete, production-tested systems.</p>
+    <div class="hero-btns">
+      <a href="https://buy.stripe.com/3cI4gy1MZgIe1yffqagrS0c" class="btn-blood">Get the Professional Tier &mdash; $29.99</a>
+      <a href="#tiers" class="btn-bone">Compare All Tiers</a>
+    </div>
+    <div class="price-hint">One-time purchase. Lifetime access. Start free, upgrade for $29.99. No subscription. No cloud dependency.</div>
+  </div>
+</section>
+
+<div class="divider">&dagger; &dagger; &dagger;</div>
+
+<!-- THE PROBLEM -->
+<section style="background: var(--black2);">
+  <div class="section-inner">
+    <h2 class="section-title fade-in">The Problem With "AI" Today</h2>
+    <p class="section-sub fade-in">Every major AI tool funnels your data straight to Big Tech servers. They read your prompts. They train on your input. They own your workflow. You own nothing.</p>
+    <div class="manifesto">
+      <div class="manifesto-card fade-in">
+        <div class="icon" style="color:var(--crimson);">&#9888;</div>
+        <h4>They Watch Everything</h4>
+        <p>"ChatGPT," "Gemini," "Copilot" &mdash; every keystroke goes to corporate servers. Your private thoughts become their training data.</p>
+      </div>
+      <div class="manifesto-card fade-in d2">
+        <div class="icon" style="color:var(--crimson);">&#128274;</div>
+        <h4>They Control Access</h4>
+        <p>One policy change and your AI tools vanish. They can throttle you, censor you, or shut you off entirely. You have zero leverage.</p>
+      </div>
+      <div class="manifesto-card fade-in d3">
+        <div class="icon" style="color:var(--gold);">&#9733;</div>
+        <h4>There Is Another Way</h4>
+        <p>Open-source models. Self-hosted on your own hardware. No accounts. No API keys from trillion-dollar corporations. Total sovereignty.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">&dagger; &dagger; &dagger;</div>
+
+<!-- WHAT YOU GET -->
+<section>
+  <div class="section-inner">
+    <h2 class="section-title fade-in">What You Get</h2>
+    <p class="section-sub fade-in">This is not a theory course. It is the exact system a founder named Kyle Jimenez used to build 9 private AI assistants that run entirely on his own hardware &mdash; no cloud, no corporate dependency.</p>
+    <div class="terminal fade-in" style="text-align:left;">
+      <div><span class="prompt">root@kali:~#</span> <span class="output">cat private-ai-stack.txt</span></div>
+      <div><span class="dim">---</span></div>
+      <div><span class="dim">// 10 modules &mdash; from zero to fully self-hosted AI</span></div>
+      <div><span class="dim">// LM Studio + open-source models (Llama, Mistral, etc.)</span></div>
+      <div><span class="dim">// Kali Linux hardened setup &mdash; privacy by default</span></div>
+      <div><span class="dim">// Real configs &mdash; copy, paste, deploy on YOUR machine</span></div>
+      <div><span class="dim">// Stripe payment integration &mdash; monetize what you build</span></div>
+      <div><span class="dim">// Zero data leaves your network. Ever.</span></div>
+      <div><span class="dim">---</span></div>
+      <div><span class="prompt">root@kali:~#</span> <span class="output">echo "No Google. No Amazon. No Microsoft. Just you."</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">&dagger; &dagger; &dagger;</div>
+
+<!-- MODULES -->
+<section id="modules">
+  <div class="section-inner">
+    <h2 class="section-title fade-in">What You Learn</h2>
+    <p class="section-sub fade-in">10 modules. From zero to a fully private, self-hosted AI empire that no corporation can take from you.</p>
+    <ol class="modules">
+      <li class="fade-in"><strong>Why Privacy Matters</strong><p>The surveillance economy explained. How Big Tech monetizes your data &mdash; and why building private AI is an act of digital self-defense. Kyle's story: founder to private AI operator.</p></li>
+      <li class="fade-in"><strong>The Sovereign Stack</strong><p>Kali Linux, LM Studio, open-source models, Telegram, Stripe &mdash; every tool in the private AI stack and how they connect without touching a corporate cloud.</p></li>
+      <li class="fade-in"><strong>Hardened Setup</strong><p>Install and configure your private AI gateway on your own hardware. Kali Linux basics. Locking down your machine so nothing phones home.</p></li>
+      <li class="fade-in"><strong>Open-Source AI Models</strong><p>LM Studio walkthrough. Downloading and running Llama, Mistral, and other open-weight models locally. No API keys. No usage limits. No one reading your prompts.</p></li>
+      <li class="fade-in"><strong>Your First Private Assistant</strong><p>Build, test, and deploy a fully functional AI assistant that runs on your hardware &mdash; in under 30 minutes. Zero external dependencies.</p></li>
+      <li class="fade-in"><strong>Automation &amp; Multi-Agent Ops</strong><p>Cron schedules, multi-bot coordination, error handling &mdash; all running locally. Your AI fleet works while you sleep, answering to no one but you.</p></li>
+      <li class="fade-in"><strong>Getting Paid</strong><p>Stripe products, payment links, revenue tracking, auto-fulfillment. Monetize your private AI skills without giving Big Tech a cut of your business.</p></li>
+      <li class="fade-in"><strong>Content Machine</strong><p>Auto-generate and distribute marketing content across platforms &mdash; powered by your own AI, not someone else's. Your message. Your voice. Unfiltered.</p></li>
+      <li class="fade-in"><strong>The Funnel</strong><p>Website, Telegram channel, social proof &mdash; build a pipeline that turns freedom-minded people into paying customers.</p></li>
+      <li class="fade-in"><strong>Scaling Your Empire</strong><p>Add more private assistants, expand services, optimize pricing. Grow without ever handing your keys to a corporation.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="divider">&dagger; &dagger; &dagger;</div>
+
+<!-- TIERS -->
+<section id="tiers" style="background: var(--black2);">
+  <div class="section-inner">
+    <h2 class="section-title fade-in">Choose Your Tier</h2>
+    <p class="section-sub fade-in">One-time purchase. Lifetime access. No subscriptions. No upsells. No data harvesting.</p>
+    <div style="text-align:center;margin-bottom:2rem;padding:1.2rem;background:rgba(220,20,60,0.06);border:1px solid rgba(220,20,60,0.15);border-radius:var(--radius);">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--crimson);text-transform:uppercase;letter-spacing:2px;margin-bottom:0.3rem;">Professional Pricing</div>
+      <div style="font-size:0.85rem;color:var(--muted);">Hiring a dev to build private AI infrastructure: <strong style="color:var(--bone);text-decoration:line-through;">$25,000 - $75,000</strong></div>
+      <div style="font-size:0.85rem;color:var(--muted);">Big Tech "AI courses" that still lock you into their cloud: <strong style="color:var(--bone);text-decoration:line-through;">$500 - $2,000</strong></div>
+      <div style="font-size:0.95rem;color:var(--gold);margin-top:0.4rem;">The full private AI system: <strong>Free Foundation, from $29.99 Professional</strong></div>
+    </div>
+    <div class="tiers">
+
+      <div class="tier fade-in">
+        <h3>Foundation</h3>
+        <div class="price">Free</div>
+        <div class="price-period">one-time</div>
+        <ul>
+          <li>Modules 1-3 (Foundation)</li>
+          <li>Privacy threat landscape overview</li>
+          <li>Kali Linux &amp; LM Studio setup</li>
+          <li>Open-source model installation</li>
+          <li>Community access</li>
+        </ul>
+        <a href="https://buy.stripe.com/fZu3cuajv9fMfp5fqagrS0b" class="btn-bone" style="width:100%;text-align:center">Get Foundation</a>
+      </div>
+
+      <div class="tier featured fade-in d2">
+        <h3>Professional</h3>
+        <div class="price">$29.99</div>
+        <div class="price-period">one-time</div>
+        <ul>
+          <li>Modules 1-6 (Full Private Build)</li>
+          <li>Every config &amp; prompt template</li>
+          <li>Self-hosted deployment guide</li>
+          <li>Multi-agent automation setup</li>
+          <li>Copy-paste private AI deployment</li>
+          <li>Priority support</li>
+        </ul>
+        <a href="https://buy.stripe.com/3cI4gy1MZgIe1yffqagrS0c" class="btn-blood" style="width:100%;text-align:center">Get Professional</a>
+      </div>
+
+      <div class="tier fade-in d3">
+        <h3>Enterprise</h3>
+        <div class="price">$59.99</div>
+        <div class="price-period">one-time</div>
+        <ul>
+          <li>All 10 modules + appendices</li>
+          <li>Full monetization playbook</li>
+          <li>Content &amp; funnel automation</li>
+          <li>Scaling to multiple AI agents</li>
+          <li>Config review by Kyle himself</li>
+        </ul>
+        <a href="https://buy.stripe.com/00w3cuezL3Vs0ubcdYgrS0d" class="btn-bone" style="width:100%;text-align:center">Get Enterprise</a>
+      </div>
+
+    </div>
+    <p style="text-align:center;margin-top:2rem;font-size:0.85rem;color:var(--muted);">Want a managed private AI assistant instead? <a href="index.html#pricing" style="color:var(--crimson);">See subscription plans &rarr;</a></p>
+  </div>
+</section>
+
+<div class="divider">&dagger; &dagger; &dagger;</div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <h2 class="section-title fade-in">Questions</h2>
+    <p class="section-sub fade-in">Straight answers. No corporate speak.</p>
+    <div class="faq">
+      <details class="fade-in">
+        <summary>Do I need coding experience?</summary>
+        <p>No. The course uses JSON configs and copy-paste prompts. If you can edit a text file, you can build private AI systems. Kyle is a founder &mdash; if he can do it on an old laptop, so can you.</p>
+      </details>
+      <details class="fade-in">
+        <summary>What hardware do I need?</summary>
+        <p>An old laptop or desktop works. Kyle built his entire system on consumer hardware with home wifi. No $10,000 GPU rig. No cloud server. If your machine can run a web browser, it can run local AI models through LM Studio.</p>
+      </details>
+      <details class="fade-in">
+        <summary>What AI models does this use?</summary>
+        <p>Open-source, open-weight models like Llama and Mistral &mdash; downloaded and run locally through LM Studio. No OpenAI account. No Google API key. No data leaves your machine. The course also covers optional paid APIs for those who want them, but the entire system works 100% offline and private.</p>
+      </details>
+      <details class="fade-in">
+        <summary>Is my data really private?</summary>
+        <p>Yes. Everything runs on your hardware. Your prompts, your data, your conversations &mdash; none of it touches a corporate server. That is the entire point. This is not a wrapper around "ChatGPT." This is real self-hosted AI.</p>
+      </details>
+      <details class="fade-in">
+        <summary>Why Kali Linux?</summary>
+        <p>Kali Linux is built for security professionals. It comes hardened out of the box with tools for network monitoring and privacy. If you are serious about keeping your data sovereign, it is the right foundation. The course walks you through everything from installation to configuration.</p>
+      </details>
+      <details class="fade-in">
+        <summary>How fast can I start making money?</summary>
+        <p>Module 7 covers Stripe payments. Most people have their first payment link live within a weekend. You are not just learning AI &mdash; you are building a business that you fully own and control.</p>
+      </details>
+      <details class="fade-in">
+        <summary>Is this just theory or real configs?</summary>
+        <p>Real configs. The Builder and Empire tiers include every prompt, every JSON config, every template &mdash; the same ones running Kyle's 9 private AI assistants right now. Ready to deploy on your machine.</p>
+      </details>
+      <details class="fade-in">
+        <summary>Can I get a refund?</summary>
+        <p>Digital products are non-refundable due to instant delivery. But if you are stuck, message us on Telegram for help.</p>
+      </details>
+      <details class="fade-in">
+        <summary>What is the difference between this course and the subscription plans?</summary>
+        <p>The <a href="index.html#pricing">subscription plans</a> give you a done-for-you private AI assistant on Telegram. This course teaches you to build the entire system yourself from the ground up. Own it. Host it. Control it. No middleman.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="divider">&dagger; &dagger; &dagger;</div>
+
+<!-- FINAL CTA -->
+<section style="padding:5rem 2rem;text-align:center;background:radial-gradient(ellipse at 50% 50%, rgba(220,20,60,0.05), transparent 70%);">
+  <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:900;color:var(--bone);letter-spacing:3px;margin-bottom:0.8rem;">AI For <span style="color:var(--crimson);">The Rest</span> of Us</h2>
+  <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:900;color:var(--gold);letter-spacing:3px;margin-bottom:1.5rem;">For the Ones Who Don't Want to Conform.</h2>
+  <p style="color:var(--muted);max-width:600px;margin:0 auto 2rem;font-size:1rem;">A founder built 9 private AI assistants on an old laptop with Kali Linux and home wifi. No Google. No Amazon. No Microsoft. If <strong style="color:var(--bone);">he</strong> can claim digital sovereignty, what could <strong style="color:var(--bone);">you</strong> build?</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <a href="https://buy.stripe.com/3cI4gy1MZgIe1yffqagrS0c" class="btn-blood">Get the Professional Tier &mdash; $29.99</a>
+    <a href="index.html#pricing" class="btn-bone">See Subscription Plans</a>
+  </div>
+  <div class="price-hint" style="margin-top:1.5rem;">One-time purchase. Lifetime access. Start free. No corporate strings attached.</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Bot-Wave</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="https://t.me/moneymakingmitch1904_bot" target="_blank">Talk to AI</a>
+    <a href="https://t.me/MoneyMakingMitchell1904" target="_blank">Channel</a>
+    <a href="https://x.com/BotWave" target="_blank">X / Twitter</a>
+    <a href="index.html#pricing">Subscription Plans</a>
+  </div>
+  <p class="footer-copy">Built by a founder on an old laptop. Open-source. Private. No corporate middleman.</p>
+  <p class="footer-copy" style="margin-top:0.5rem;">&copy; 2026 Bot-Wave. All rights reserved.</p>
+</footer>
+
+<script>
+const embers = document.getElementById('embers');
+for (let i = 0; i < 30; i++) {
+  const e = document.createElement('div');
+  e.className = 'ember';
+  e.style.left = Math.random() * 100 + '%';
+  e.style.animationDuration = (8 + Math.random() * 12) + 's';
+  e.style.animationDelay = Math.random() * 10 + 's';
+  e.style.width = (1 + Math.random() * 2) + 'px';
+  e.style.height = e.style.width;
+  embers.appendChild(e);
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
