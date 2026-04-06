@@ -1,0 +1,80 @@
+# AI Provider Configuration - Free/Local First
+# Prioritizes Ollama (local) then free cloud tiers
+
+primary_provider: ollama
+
+providers:
+  # 1. OLLAMA - Local (FREE, unlimited, private)
+  ollama:
+    enabled: true
+    host: "http://localhost:11434"
+    models:
+      - name: "qwen3-4b"
+        description: "Fast, efficient for simple tasks"
+      - name: "qwen3-8b"
+        description: "Balanced performance"
+      - name: "llama3.1-8b"
+        description: "General purpose"
+      - name: "llama3.2-vision"
+        description: "For image analysis (blueprints, photos)"
+    priority: 1
+    cost: "FREE"
+
+  # 2. GROQ - Free tier (rate limited)
+  groq:
+    enabled: true
+    api_key: "${GROQ_API_KEY}"
+    models:
+      - name: "llama-3.3-70b-versatile"
+        description: "Powerful, fast inference"
+      - name: "mixtral-8x7b-32768"
+        description: "Large context window"
+    priority: 2
+    cost: "FREE_TIER"
+    rate_limit: "20_requests/minute"
+
+  # 3. GITHUB MODELS - Free tier (50 requests/day)
+  github:
+    enabled: true
+    token: "${GITHUB_TOKEN}"
+    models:
+      - name: "gpt-4o-mini"
+        description: "Small, fast"
+    priority: 3
+    cost: "FREE_TIER"
+    rate_limit: "50_requests/day"
+
+  # 4. OPENROUTER - Free tier (varies)
+  openrouter:
+    enabled: false  # Disabled - unreliable free tier
+    api_key: "${OPENROUTER_API_KEY}"
+    priority: 4
+    cost: "FREE_TIER"
+
+  # PAID PROVIDERS - Disabled by default
+  # Only enable if free tiers are exhausted
+
+  xai:
+    enabled: false
+    api_key: "${XAI_API_KEY}"
+    priority: 10
+    cost: "PAID"
+
+  gemini:
+    enabled: false
+    api_key: "${GEMINI_API_KEY}"
+    priority: 11
+    cost: "PAID"
+
+# Failover chain
+failover:
+  - ollama
+  - groq
+  - github
+
+# Default model for each task type
+defaults:
+  chat: "ollama/qwen3-8b"
+  image_analysis: "ollama/llama3.2-vision"
+  code_generation: "ollama/codellama"
+  document_processing: "ollama/qwen3-8b"
