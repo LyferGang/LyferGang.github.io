@@ -1,0 +1,15 @@
+[Unit]
+Description=Polyclaw Leak Test (periodic)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=polyclaw
+Group=polyclaw
+WorkingDirectory=/opt/polyclaw
+ExecStart=/opt/polyclaw/leak_test.sh
+TimeoutStartSec=300
+ProtectSystem=full
+NoNewPrivileges=yes
+PrivateTmp=yes

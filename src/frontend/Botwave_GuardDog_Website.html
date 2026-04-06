@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botwave GuardDog — Enterprise Network Mesh Watchdog</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0a1628;--deep:#0f1f3a;--surface:#141e33;--card:#1a2844;
+  --mint:#34d399;--mint-glow:#34d39933;--cyan:#22d3ee;--amber:#fbbf24;
+  --red:#ef4444;--text:#e2e8f0;--muted:#94a3b8;--white:#ffffff;
+  --gradient:linear-gradient(135deg,#34d399,#22d3ee);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--text);overflow-x:hidden;line-height:1.6}
+
+/* NOISE TEXTURE */
+body::before{content:'';position:fixed;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(10,22,40,.8);border-bottom:1px solid rgba(52,211,153,.1)}
+.logo{display:flex;align-items:center;gap:.75rem;font-weight:700;font-size:1.1rem;color:var(--white);text-decoration:none}
+.logo-icon{width:36px;height:36px;background:var(--gradient);border-radius:8px;display:grid;place-items:center;font-size:1.2rem;font-weight:900;color:var(--navy)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--mint)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.5rem;border-radius:8px;font-weight:600;font-size:.9rem;text-decoration:none;transition:all .3s;cursor:pointer;border:none}
+.btn-primary{background:var(--gradient);color:var(--navy)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--mint-glow)}
+.btn-outline{border:1px solid rgba(52,211,153,.4);color:var(--mint);background:transparent}
+.btn-outline:hover{background:rgba(52,211,153,.1)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:8rem 2rem 4rem;position:relative}
+.hero::before{content:'';position:absolute;top:-20%;left:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(52,211,153,.08) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-10%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(34,211,238,.06) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1100px;text-align:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2);border-radius:100px;font-size:.8rem;color:var(--mint);margin-bottom:2rem;font-weight:500}
+.hero-badge .dot{width:6px;height:6px;background:var(--mint);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;background:linear-gradient(135deg,var(--white) 30%,var(--mint) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:650px;margin:0 auto 2.5rem;line-height:1.7}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-val{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:.8rem;color:var(--muted);margin-top:.25rem}
+
+/* TERMINAL */
+.terminal-section{padding:4rem 2rem;display:flex;justify-content:center}
+.terminal{max-width:750px;width:100%;background:var(--surface);border-radius:12px;border:1px solid rgba(255,255,255,.06);overflow:hidden;box-shadow:0 25px 80px rgba(0,0,0,.4)}
+.terminal-bar{padding:.75rem 1rem;display:flex;align-items:center;gap:.5rem;background:rgba(0,0,0,.3)}
+.terminal-dot{width:12px;height:12px;border-radius:50%}
+.terminal-dot.r{background:#ef4444}.terminal-dot.y{background:#fbbf24}.terminal-dot.g{background:#22c55e}
+.terminal-title{flex:1;text-align:center;font-size:.75rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.terminal-body{padding:1.5rem;font-family:'JetBrains Mono',monospace;font-size:.82rem;line-height:1.8}
+.t-prompt{color:var(--mint)}
+.t-cmd{color:var(--white)}
+.t-out{color:var(--muted)}
+.t-ok{color:#22c55e}
+.t-warn{color:var(--amber)}
+.t-hl{color:var(--cyan)}
+
+/* SECTIONS */
+section{padding:6rem 2rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{display:inline-flex;align-items:center;gap:.5rem;font-family:'JetBrains Mono',monospace;font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--mint);margin-bottom:1rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;color:var(--white);margin-bottom:1rem;line-height:1.2}
+.section-desc{font-size:1.05rem;color:var(--muted);max-width:600px;margin-bottom:3rem;line-height:1.7}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.feature-card{background:var(--card);border:1px solid rgba(255,255,255,.05);border-radius:16px;padding:2rem;transition:all .3s;position:relative;overflow:hidden}
+.feature-card:hover{border-color:rgba(52,211,153,.2);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient);opacity:0;transition:opacity .3s}
+.feature-card:hover::before{opacity:1}
+.feature-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;margin-bottom:1.25rem}
+.feature-icon.detect{background:rgba(239,68,68,.1);color:var(--red)}
+.feature-icon.shield{background:rgba(52,211,153,.1);color:var(--mint)}
+.feature-icon.eye{background:rgba(34,211,238,.1);color:var(--cyan)}
+.feature-icon.lock{background:rgba(251,191,36,.1);color:var(--amber)}
+.feature-icon.gear{background:rgba(167,139,250,.1);color:#a78bfa}
+.feature-icon.chart{background:rgba(236,72,153,.1);color:#ec4899}
+.feature-card h3{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+.feature-card p{font-size:.9rem;color:var(--muted);line-height:1.6}
+
+/* COMPLIANCE */
+.compliance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.compliance-badge{background:var(--card);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:1.5rem;text-align:center;transition:all .3s}
+.compliance-badge:hover{border-color:rgba(52,211,153,.2)}
+.compliance-badge .name{font-weight:700;color:var(--white);font-size:1rem;margin-bottom:.25rem}
+.compliance-badge .detail{font-size:.75rem;color:var(--muted)}
+
+/* ARCHITECTURE */
+.arch-row{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.arch-detail h3{font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:.75rem}
+.arch-detail p{color:var(--muted);margin-bottom:1.5rem;line-height:1.7}
+.arch-list{list-style:none;display:flex;flex-direction:column;gap:.75rem}
+.arch-list li{display:flex;align-items:flex-start;gap:.75rem;font-size:.9rem;color:var(--text)}
+.arch-list li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--mint);margin-top:.45rem;flex-shrink:0}
+.arch-visual{background:var(--card);border:1px solid rgba(255,255,255,.05);border-radius:16px;padding:2.5rem;position:relative}
+.arch-node{background:var(--surface);border:1px solid rgba(52,211,153,.15);border-radius:10px;padding:1rem 1.25rem;margin-bottom:.75rem;display:flex;align-items:center;gap:.75rem;font-size:.85rem;font-weight:500;transition:all .3s}
+.arch-node:hover{border-color:var(--mint);transform:translateX(4px)}
+.arch-node .node-icon{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:.9rem;flex-shrink:0}
+.arch-connector{width:2px;height:16px;background:rgba(52,211,153,.2);margin-left:2rem}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto}
+.price-card{background:var(--card);border:1px solid rgba(255,255,255,.05);border-radius:16px;padding:2.5rem;position:relative}
+.price-card.featured{border-color:rgba(52,211,153,.3);box-shadow:0 0 60px rgba(52,211,153,.08)}
+.price-card.featured::before{content:'MOST POPULAR';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gradient);color:var(--navy);font-size:.7rem;font-weight:700;padding:.3rem 1rem;border-radius:100px;letter-spacing:.05em}
+.price-tier{font-size:.85rem;color:var(--mint);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
+.price-amount{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--white);margin-bottom:.25rem}
+.price-amount span{font-size:1rem;font-weight:400;color:var(--muted)}
+.price-desc{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:2rem}
+.price-features li{font-size:.85rem;color:var(--text);display:flex;align-items:center;gap:.5rem}
+.price-features li::before{content:'✓';color:var(--mint);font-weight:700;font-size:.8rem}
+
+/* CTA */
+.cta-section{text-align:center;padding:6rem 2rem;position:relative}
+.cta-section::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(52,211,153,.03),transparent);pointer-events:none}
+.cta-section .section-title{max-width:600px;margin-left:auto;margin-right:auto}
+
+/* FOOTER */
+footer{padding:3rem 2rem;border-top:1px solid rgba(255,255,255,.05);text-align:center;color:var(--muted);font-size:.8rem}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .arch-row{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem}
+  .pricing-grid{grid-template-columns:1fr;max-width:400px}
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp .6s ease both}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}.delay-4{animation-delay:.4s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon">G</div>
+    <span>Botwave <span style="color:var(--mint)">GuardDog</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#compliance">Compliance</a>
+    <a href="#pricing">Pricing</a>
+    <a class="btn btn-outline" href="#cta">Request Demo</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge animate"><span class="dot"></span> Now Available — Enterprise v1.0</div>
+    <h1 class="animate delay-1">Your Network's<br>Silent Guardian</h1>
+    <p class="animate delay-2">Botwave GuardDog is a zero-trust, least-privilege network mesh watchdog that detects C2 beaconing, DNS tunneling, and data exfiltration in real time — deployed in under an hour.</p>
+    <div class="hero-btns animate delay-3">
+      <a class="btn btn-primary" href="#cta">Request Audit Package</a>
+      <a class="btn btn-outline" href="#features">See Capabilities</a>
+    </div>
+    <div class="hero-stats animate delay-4">
+      <div class="stat"><div class="stat-val">&lt;3s</div><div class="stat-label">Alert Latency</div></div>
+      <div class="stat"><div class="stat-val">5</div><div class="stat-label">Threat Categories</div></div>
+      <div class="stat"><div class="stat-val">0</div><div class="stat-label">Root Privileges</div></div>
+      <div class="stat"><div class="stat-val">1hr</div><div class="stat-label">Deploy Time</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMINAL -->
+<div class="terminal-section">
+  <div class="terminal animate">
+    <div class="terminal-bar">
+      <span class="terminal-dot r"></span>
+      <span class="terminal-dot y"></span>
+      <span class="terminal-dot g"></span>
+      <span class="terminal-title">guarddog@gateway:~</span>
+    </div>
+    <div class="terminal-body">
+      <div><span class="t-prompt">$</span> <span class="t-cmd">sudo ./botwave_deploy.sh ./mesh_watchdog.py ./task_manifest.json</span></div>
+      <div><span class="t-out">Creating system user: polyclaw</span></div>
+      <div><span class="t-out">Creating python venv at /opt/polyclaw/venv...</span></div>
+      <div><span class="t-out">Upgrading pip and installing pinned dependencies...</span></div>
+      <div><span class="t-ok">Validating manifest... PASSED</span></div>
+      <div><span class="t-ok">Enabling and starting mesh_watchdog.service...</span></div>
+      <div><span class="t-out">Deployment finished. Service status:</span></div>
+      <div><span class="t-hl">● mesh_watchdog.service</span> - Botwave GuardDog Mesh Watchdog</div>
+      <div>&nbsp;&nbsp;&nbsp;Loaded: loaded <span class="t-ok">(enabled)</span></div>
+      <div>&nbsp;&nbsp;&nbsp;Active: <span class="t-ok">active (running)</span></div>
+      <div>&nbsp;&nbsp;&nbsp;Main PID: 4821 (python3)</div>
+      <div><span class="t-prompt">$</span> <span class="t-cmd">ps -eo user,pid,comm | grep mesh</span></div>
+      <div><span class="t-warn">polyclaw</span>  4821  python3 <span class="t-out">← no root</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-inner">
+    <div class="section-label">// Capabilities</div>
+    <h2 class="section-title">Enterprise-Grade Threat Detection</h2>
+    <p class="section-desc">Five detection engines working in concert to catch what signature-based tools miss — from low-and-slow beaconing to covert DNS exfiltration.</p>
+    <div class="features-grid">
+      <div class="feature-card animate">
+        <div class="feature-icon detect">⚡</div>
+        <h3>C2 Beacon Detection</h3>
+        <p>Periodic connection pattern analysis with JA3 fingerprinting catches command-and-control channels hiding in normal traffic intervals.</p>
+      </div>
+      <div class="feature-card animate delay-1">
+        <div class="feature-icon shield">🛡</div>
+        <h3>DNS Tunnel Detection</h3>
+        <p>Shannon entropy analysis on DNS query payloads and subdomain length heuristics uncover data exfiltration via DNS tunneling.</p>
+      </div>
+      <div class="feature-card animate delay-2">
+        <div class="feature-icon eye">👁</div>
+        <h3>DLP Policy Enforcement</h3>
+        <p>Real-time content inspection against PII, PCI, and HIPAA patterns with automatic connection termination on policy violation.</p>
+      </div>
+      <div class="feature-card animate delay-3">
+        <div class="feature-icon lock">🔒</div>
+        <h3>Zero-Trust Runtime</h3>
+        <p>Runs as unprivileged user with CAP_NET_RAW only. Full systemd sandboxing: ProtectSystem, PrivateTmp, NoNewPrivileges, kernel protection.</p>
+      </div>
+      <div class="feature-card animate delay-4">
+        <div class="feature-icon gear">⚙</div>
+        <h3>Declarative Policies</h3>
+        <p>JSON Schema-validated task manifests let you define detection rules, thresholds, and response actions without touching code.</p>
+      </div>
+      <div class="feature-card animate delay-4">
+        <div class="feature-icon chart">📊</div>
+        <h3>Native Observability</h3>
+        <p>Built-in Prometheus metrics endpoint, journald integration, and multi-channel alerting (SIEM, webhook, syslog) out of the box.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" style="background:var(--deep)">
+  <div class="section-inner">
+    <div class="section-label">// Architecture</div>
+    <h2 class="section-title">Defense in Depth, By Design</h2>
+    <div class="arch-row" style="margin-top:2rem">
+      <div class="arch-detail">
+        <h3>Minimal Attack Surface</h3>
+        <p>GuardDog is hardened at every layer — from the systemd unit to the filesystem permissions to the network socket restrictions.</p>
+        <ul class="arch-list">
+          <li>Unprivileged polyclaw user — no root runtime</li>
+          <li>Capability bounded to CAP_NET_RAW only</li>
+          <li>Read-only filesystem except /opt/polyclaw and /var/log</li>
+          <li>Private /tmp, no device access, kernel protection</li>
+          <li>Secrets externalized to root-owned 0600 env file</li>
+          <li>Pinned dependencies for supply-chain integrity</li>
+        </ul>
+      </div>
+      <div class="arch-visual">
+        <div class="arch-node"><div class="node-icon" style="background:rgba(52,211,153,.15);color:var(--mint)">📡</div><div>Packet Capture Engine <span style="color:var(--muted);font-size:.75rem">(Scapy)</span></div></div>
+        <div class="arch-connector"></div>
+        <div class="arch-node"><div class="node-icon" style="background:rgba(34,211,238,.15);color:var(--cyan)">🔍</div><div>Analysis Pipeline <span style="color:var(--muted);font-size:.75rem">(asyncio)</span></div></div>
+        <div class="arch-connector"></div>
+        <div class="arch-node"><div class="node-icon" style="background:rgba(251,191,36,.15);color:var(--amber)">📋</div><div>Task Manifest Engine <span style="color:var(--muted);font-size:.75rem">(jsonschema)</span></div></div>
+        <div class="arch-connector"></div>
+        <div class="arch-node"><div class="node-icon" style="background:rgba(239,68,68,.15);color:var(--red)">🚨</div><div>Alert Dispatcher <span style="color:var(--muted);font-size:.75rem">(SIEM / webhook / syslog)</span></div></div>
+        <div class="arch-connector"></div>
+        <div class="arch-node"><div class="node-icon" style="background:rgba(167,139,250,.15);color:#a78bfa">🔐</div><div>Containment Engine <span style="color:var(--muted);font-size:.75rem">(Tailscale ACL)</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section id="compliance">
+  <div class="section-inner">
+    <div class="section-label">// Compliance</div>
+    <h2 class="section-title">Audit-Ready from Day One</h2>
+    <p class="section-desc">Mapped to major regulatory frameworks. Ship with the enterprise audit package — complete with auditor sign-off section, SBOM, threat model, and compliance matrix.</p>
+    <div class="compliance-grid">
+      <div class="compliance-badge"><div class="name">NIST 800-53</div><div class="detail">SI-4, AU-6</div></div>
+      <div class="compliance-badge"><div class="name">PCI DSS 4.0</div><div class="detail">Req 10.2, 11.4</div></div>
+      <div class="compliance-badge"><div class="name">SOC 2</div><div class="detail">CC6.1, CC7.2</div></div>
+      <div class="compliance-badge"><div class="name">HIPAA</div><div class="detail">§164.312(b)</div></div>
+      <div class="compliance-badge"><div class="name">CIS v8</div><div class="detail">Control 13</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--deep)">
+  <div class="section-inner" style="text-align:center">
+    <div class="section-label">// Pricing</div>
+    <h2 class="section-title" style="max-width:500px;margin:0 auto 1rem">Transparent Per-Node Pricing</h2>
+    <p class="section-desc" style="margin:0 auto 3rem;text-align:center">No hidden fees. No per-alert charges. Scale from one gateway to your entire mesh.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Starter</div>
+        <div class="price-amount">$49<span>/node/mo</span></div>
+        <p class="price-desc">For teams getting started with network visibility.</p>
+        <ul class="price-features">
+          <li>Up to 5 monitored nodes</li>
+          <li>3 detection rule categories</li>
+          <li>Journald + syslog alerting</li>
+          <li>Community support</li>
+          <li>Email alerts</li>
+        </ul>
+        <a class="btn btn-outline" href="#cta" style="width:100%;justify-content:center">Get Started</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-tier">Professional</div>
+        <div class="price-amount">$129<span>/node/mo</span></div>
+        <p class="price-desc">Full detection suite with SIEM integration and containment.</p>
+        <ul class="price-features">
+          <li>Up to 50 monitored nodes</li>
+          <li>All 5 detection categories</li>
+          <li>SIEM + webhook + Prometheus</li>
+          <li>Automated containment (Tailscale)</li>
+          <li>Custom task manifests</li>
+          <li>Priority support (24hr SLA)</li>
+        </ul>
+        <a class="btn btn-primary" href="#cta" style="width:100%;justify-content:center">Start Free Trial</a>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Enterprise</div>
+        <div class="price-amount">Custom</div>
+        <p class="price-desc">Unlimited scale with dedicated engineering and compliance support.</p>
+        <ul class="price-features">
+          <li>Unlimited nodes</li>
+          <li>Fleet management API</li>
+          <li>SOAR integration playbooks</li>
+          <li>Signed .deb/.rpm packages</li>
+          <li>Dedicated security engineer</li>
+          <li>Custom compliance mapping</li>
+        </ul>
+        <a class="btn btn-outline" href="#cta" style="width:100%;justify-content:center">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-section">
+  <div class="section-label">// Get Started</div>
+  <h2 class="section-title">Ready to Deploy Your<br>Network's Silent Guardian?</h2>
+  <p style="color:var(--muted);max-width:500px;margin:1rem auto 2.5rem;line-height:1.7">Request the complete enterprise audit package — including hardened source, compliance documentation, threat model, and auditor sign-off templates.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <a class="btn btn-primary" href="mailto:sales@botwave.io?subject=GuardDog%20Enterprise%20Audit%20Package%20Request">Request Audit Package</a>
+    <a class="btn btn-outline" href="mailto:sales@botwave.io?subject=GuardDog%20Demo%20Request">Schedule Demo</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:.5rem"><strong style="color:var(--white)">Botwave GuardDog</strong> — Enterprise Network Mesh Watchdog</p>
+  <p>&copy; 2026 Botwave Inc. All rights reserved. &nbsp;|&nbsp; <a href="#" style="color:var(--muted)">Privacy</a> &nbsp;|&nbsp; <a href="#" style="color:var(--muted)">Terms</a> &nbsp;|&nbsp; <a href="#" style="color:var(--muted)">Security</a></p>
+</footer>
+
+<script>
+// Intersection Observer for scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationPlayState = 'running';
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.animate').forEach(el => {
+  el.style.animationPlayState = 'paused';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>

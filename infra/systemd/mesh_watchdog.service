@@ -1,0 +1,33 @@
+[Unit]
+Description=Botwave GuardDog Mesh Watchdog
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/polyclaw
+ExecStart=/opt/polyclaw/venv/bin/python3 /opt/polyclaw/mesh_watchdog.py
+Restart=on-failure
+RestartSec=3
+StartLimitIntervalSec=60
+StartLimitBurst=5
+LimitNOFILE=65536
+
+# Restrict capabilities to what's required (raw sockets)
+CapabilityBoundingSet=CAP_NET_RAW
+AmbientCapabilities=CAP_NET_RAW
+
+# Minimize attack surface
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/polyclaw /var/log
+ReadOnlyPaths=/usr /boot /etc
+
+EnvironmentFile=-/etc/mesh_watchdog.env
+
+[Install]
+WantedBy=multi-user.target

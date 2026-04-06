@@ -1,0 +1,25 @@
+[Unit]
+Description=Polyclaw Containment / Automated Remediation
+Documentation=https://your-org/runbooks/polyclaw-containment.md
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+WorkingDirectory=/opt/polyclaw
+ExecStart=/usr/local/bin/polyclaw_containment.sh
+TimeoutStartSec=300
+ProtectSystem=full
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 unix
+RestrictRealtime=yes
+RestrictNamespaces=yes
+
+[Install]
+WantedBy=multi-user.target

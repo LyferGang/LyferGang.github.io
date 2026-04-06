@@ -1,0 +1,10 @@
+trades:
+  plumbing_jps_v1:
+    display_name: "Plumbing - JPS v1"
+    minimum_call_out: 185
+    currency: "USD"
+    keywords:
+      - "grease trap"
+      - "slab leak"
+      - "commercial code"
+    notes: "Designed for high-end residential and commercial restaurant plumbing work (e.g., grease traps)."
