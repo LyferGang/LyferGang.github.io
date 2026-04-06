@@ -1,5 +1,0 @@
-# Pinned versions for enterprise review — audit and update through your internal process
-requests==2.31.0
-scapy==2.4.5
-prometheus-client==0.16.0
-jsonschema==4.19.0
